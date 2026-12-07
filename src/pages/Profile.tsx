@@ -1,42 +1,80 @@
-import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ChevronRightIcon } from '../components/Icons'
+import { ConfirmDialog } from '../components/ConfirmDialog'
+import { getLevel } from '../lib/loyalty'
 import { useSession } from '../lib/session'
 
-const FREQ = ['Never', 'Monthly', 'Weekly']
+/*
+  Profile follows the settings pattern people know from other apps (Jakob's law):
+  a few short groups of rows with chevrons that open sub-pages, then Log out and Delete account at the bottom.
+*/
+type Row = { to: string; label: string; value?: string }
 
-// Simple profile for now; full settings and home overview come in step 5.
 export function Profile() {
-  const { member, logout } = useSession()
+  const { member, logout, deleteAccount } = useSession()
   const navigate = useNavigate()
+  const [confirm, setConfirm] = useState<'logout' | 'delete' | null>(null)
   if (!member) return null
+
   const p = member.preferences
-  const rows: [string, string][] = [
-    ['Mobile', member.phone],
-    ['Member number', member.memberNumber],
-    ['Rooms', p.rooms.join(', ') || 'None chosen'],
-    ['Style', p.styles.join(', ') || 'None chosen'],
-    ['Budget', p.budget ?? 'None chosen'],
-    ['Saved looks', String(member.savedLooks.length)],
-    ['Basket', `${member.basket.length} items`],
-    ['Messages', p.frequency === 0 ? 'Never' : `${FREQ[p.frequency]} · ${p.channels.join(', ') || 'no channels'}`],
+  const interests = p.rooms.length + p.styles.length + (p.budget ? 1 : 0)
+  const groups: { title: string; rows: Row[] }[] = [
+    {
+      title: 'My JYSK+',
+      rows: [
+        { to: '/profile/looks', label: 'Saved looks', value: String(member.savedLooks.length) },
+        { to: '/profile/receipts', label: 'Receipts', value: String(member.receipts.length) },
+      ],
+    },
+    {
+      title: 'Settings',
+      rows: [
+        { to: '/profile/personalisation', label: 'Personalisation', value: interests ? `${interests} chosen` : 'Not set' },
+        { to: '/profile/messages', label: 'Messages', value: ['Off', 'Monthly', 'Weekly'][p.frequency] },
+        { to: '/profile/account', label: 'Account details' },
+      ],
+    },
   ]
+  const leave = (fn: () => void) => { fn(); navigate('/welcome', { replace: true }) }
+
   return (
-    <div className="space-y-5 p-5">
-      <h1 className="text-2xl font-semibold text-ink">{member.name}</h1>
-      <dl className="divide-y divide-line rounded-card border border-line">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-4 px-4 py-3 text-sm">
-            <dt className="text-ink-soft">{k}</dt>
-            <dd className="text-right font-semibold">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="text-xs text-ink-soft">Editing settings comes in step 5.</p>
-      <button
-        onClick={() => { logout(); navigate('/welcome', { replace: true }) }}
-        className="w-full rounded-control border border-brand py-3 text-sm font-bold uppercase tracking-wide text-brand"
-      >
-        Log out
-      </button>
+    <div className="px-5 pb-8 pt-2">
+      <h1 className="text-2xl font-semibold text-ink-deep">{member.name || 'Your profile'}</h1>
+      <p className="mt-1 text-sm text-ink-muted">{getLevel(member.levelId).name} · {member.memberNumber}</p>
+
+      {groups.map((g) => (
+        <section key={g.title} aria-labelledby={`g-${g.title}`} className="mt-7">
+          <h2 id={`g-${g.title}`} className="text-xs font-semibold uppercase tracking-widest text-ink-muted">{g.title}</h2>
+          <ul className="mt-2 divide-y divide-hairline border-y border-hairline">
+            {g.rows.map((r) => (
+              <li key={r.to}>
+                <Link to={r.to} className="flex min-h-14 items-center gap-3 text-ink-deep transition-colors duration-150 active:bg-ink-deep/5">
+                  <span className="flex-1 text-base">{r.label}</span>
+                  {r.value && <span className="text-sm text-ink-muted">{r.value}</span>}
+                  <ChevronRightIcon className="h-5 w-5 text-ink-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <div className="mt-8 flex flex-col items-start">
+        <button onClick={() => setConfirm('logout')} className="min-h-12 text-base font-semibold text-ink-deep">Log out</button>
+        <button onClick={() => setConfirm('delete')} className="min-h-12 text-base font-semibold text-[#b3261e]">Delete account</button>
+      </div>
+
+      {confirm === 'logout' && (
+        <ConfirmDialog title="Log out of JYSK+?" confirmLabel="Log out" onConfirm={() => leave(logout)} onCancel={() => setConfirm(null)}>
+          Your stamps are kept. Log in again with your mobile number.
+        </ConfirmDialog>
+      )}
+      {confirm === 'delete' && (
+        <ConfirmDialog title="Delete your account?" confirmLabel="Yes, delete" danger onConfirm={() => leave(deleteAccount)} onCancel={() => setConfirm(null)}>
+          Your membership, stamps and discounts are removed straight away. This can't be undone.
+        </ConfirmDialog>
+      )}
     </div>
   )
 }

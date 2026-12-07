@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { MOCK_MEMBER, type Stamp } from '../data/membership'
 import { CHAIRS, type ChairId } from '../data/home'
+import { MOCK_RECEIPTS, type Receipt } from '../data/receipts'
 
 /*
   Prototype login session, kept in the browser (localStorage) so the member stays logged in.
@@ -34,6 +35,7 @@ export type Member = {
   reservedMugs: string[]
   basket: string[]
   savedLooks: string[]
+  receipts: Receipt[]
 }
 
 type Session = {
@@ -56,7 +58,7 @@ function load(): Session {
     if (!raw) return empty
     const s: Session = { ...empty, ...JSON.parse(raw) }
     // Older saved sessions lack the step 3 fields.
-    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [] }
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
     return s
   } catch {
     return empty
@@ -84,6 +86,7 @@ type Ctx = Session & {
   toggleSaveLook: (id: string) => void
   finishOnboarding: () => void
   logout: () => void
+  deleteAccount: () => void
 }
 
 const SessionContext = createContext<Ctx | null>(null)
@@ -120,6 +123,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             reservedMugs: [],
             basket: [],
             savedLooks: [],
+            receipts: MOCK_RECEIPTS,
           },
         }))
       } else {
@@ -141,6 +145,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             reservedMugs: [],
             basket: [],
             savedLooks: [],
+            receipts: [],
           },
         }))
       }
@@ -187,6 +192,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return { ...s, member: { ...s.member, savedLooks: l.includes(id) ? l.filter((x) => x !== id) : [...l, id] } }
       }),
     logout: () => setSession(() => empty),
+    // Prototype only: there is no backend, so deleting clears everything stored on this device.
+    deleteAccount: () => setSession(() => empty),
   }
 
   return <SessionContext.Provider value={ctx}>{children}</SessionContext.Provider>

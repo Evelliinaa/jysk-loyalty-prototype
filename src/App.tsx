@@ -4,6 +4,11 @@ import { PhoneFrame } from './components/PhoneFrame'
 import { BottomNav } from './components/BottomNav'
 import { Membership } from './pages/Membership'
 import { Profile } from './pages/Profile'
+import { SavedLooks } from './pages/profile/SavedLooks'
+import { Receipts } from './pages/profile/Receipts'
+import { Personalisation } from './pages/profile/Personalisation'
+import { Messages } from './pages/profile/Messages'
+import { Account } from './pages/profile/Account'
 import { JyskPlusLogo } from './components/JyskPlusLogo'
 import { Home } from './pages/Home'
 import { Quiz } from './pages/Quiz'
@@ -80,6 +85,11 @@ export default function App() {
                   <Route path="/reels" element={<Reels />} />
                   <Route path="/membership" element={<Membership />} />
                   <Route path="/profile" element={<Profile />} />
+                  <Route path="/profile/looks" element={<SavedLooks />} />
+                  <Route path="/profile/receipts" element={<Receipts />} />
+                  <Route path="/profile/personalisation" element={<Personalisation />} />
+                  <Route path="/profile/messages" element={<Messages />} />
+                  <Route path="/profile/account" element={<Account />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </main>
