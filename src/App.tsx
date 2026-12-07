@@ -2,13 +2,13 @@ import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
 import { BottomNav } from './components/BottomNav'
-import { Placeholder } from './components/Placeholder'
 import { Membership } from './pages/Membership'
 import { Profile } from './pages/Profile'
 import { JyskPlusLogo } from './components/JyskPlusLogo'
 import { Home } from './pages/Home'
 import { Quiz } from './pages/Quiz'
 import { Atelier } from './pages/Atelier'
+import { Reels } from './pages/Reels'
 import { useSession } from './lib/session'
 import { Welcome } from './onboarding/Welcome'
 import { PhoneStep } from './onboarding/PhoneStep'
@@ -61,16 +61,16 @@ export default function App() {
           path="*"
           element={
             <>
-              <header className="flex items-center gap-4 bg-cream px-5 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+              {pathname !== '/reels' && <header className="flex items-center gap-4 bg-cream px-5 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
                 <JyskPlusLogo className="h-5" />
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-navy">Your home. More rewarding.</span>
-              </header>
-              <main ref={mainRef} className="flex-1 overflow-y-auto bg-cream">
+              </header>}
+              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto')}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
                   <Route path="/atelier" element={<Atelier />} />
-                  <Route path="/reels" element={<Placeholder title="Reels" coming="step 4" />} />
+                  <Route path="/reels" element={<Reels />} />
                   <Route path="/membership" element={<Membership />} />
                   <Route path="/profile" element={<Profile />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
