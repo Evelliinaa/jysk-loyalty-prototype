@@ -90,7 +90,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const setSession = (update: (s: Session) => Session) => {
     setSessionState((prev) => {
       const next = update(prev)
-      localStorage.setItem(KEY, JSON.stringify(next))
+      try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* storage blocked: session lasts until reload */ }
       return next
     })
   }
