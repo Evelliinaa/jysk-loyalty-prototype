@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { MOCK_MEMBER, type Stamp } from '../data/membership'
+import { CHAIRS, type ChairId } from '../data/home'
 
 /*
   Prototype login session, kept in the browser (localStorage) so the member stays logged in.
@@ -17,6 +18,8 @@ export type Preferences = {
   channels: Channel[]
 }
 
+export type Discount = { item: string; percent: number; code: string }
+
 export type Member = {
   name: string
   phone: string
@@ -26,6 +29,9 @@ export type Member = {
   krTowardsNextStamp: number
   totalSavedKr: number
   preferences: Preferences
+  discounts: Discount[]
+  quizResult: ChairId | null
+  reservedMugs: string[]
 }
 
 type Session = {
@@ -45,7 +51,11 @@ export const defaultPreferences: Preferences = { rooms: [], styles: [], budget: 
 function load(): Session {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...empty, ...JSON.parse(raw) } : empty
+    if (!raw) return empty
+    const s: Session = { ...empty, ...JSON.parse(raw) }
+    // Older saved sessions lack the step 3 fields.
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [] }
+    return s
   } catch {
     return empty
   }
@@ -56,7 +66,7 @@ function today() {
 }
 
 function memberNumberFor(phone: string) {
-  const digits = (phone.replace(/\D/g, '') + '00000000').slice(-8)
+  const digits = phone.replace(/\D/g, '').slice(-8).padStart(8, '0')
   return `4500 ${digits.slice(0, 4)} ${digits.slice(4)}`
 }
 
@@ -66,6 +76,8 @@ type Ctx = Session & {
   updateMember: (patch: Partial<Member>) => void
   updatePreferences: (patch: Partial<Preferences>) => void
   awardOnboardingStamp: () => void
+  completeQuiz: (chair: ChairId) => { newStamp: boolean }
+  toggleReserveMug: (id: string) => void
   finishOnboarding: () => void
   logout: () => void
 }
@@ -95,7 +107,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           pendingPhone: null,
           mode: null,
           onboarded: true,
-          member: { ...MOCK_MEMBER, phone, preferences: { ...defaultPreferences, rooms: ['Living room'], styles: ['Nordic'] } },
+          member: {
+            ...MOCK_MEMBER,
+            phone,
+            preferences: { ...defaultPreferences, rooms: ['Living room'], styles: ['Nordic'] },
+            discounts: [{ item: CHAIRS.dining.name, percent: 15, code: 'CHAIR15-DIN' }],
+            quizResult: 'dining',
+            reservedMugs: [],
+          },
         }))
       } else {
         setSession(() => ({
@@ -111,6 +130,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             krTowardsNextStamp: 0,
             totalSavedKr: 0,
             preferences: defaultPreferences,
+            discounts: [],
+            quizResult: null,
+            reservedMugs: [],
           },
         }))
       }
@@ -126,6 +148,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const has = s.member.stamps.some((st) => st.source === 'onboarding')
         const stamps: Stamp[] = has ? s.member.stamps : [{ source: 'onboarding', label: 'Finished onboarding', date: today() }, ...s.member.stamps]
         return { ...s, member: { ...s.member, stamps } }
+      }),
+    completeQuiz: (chair) => {
+      const m = session.member
+      const newStamp = !!m && !m.stamps.some((st) => st.source === 'quiz')
+      setSession((s) => {
+        if (!s.member) return s
+        const c = CHAIRS[chair]
+        const code = `CHAIR${c.discountPct}-${chair.slice(0, 3).toUpperCase()}`
+        const stamps: Stamp[] = s.member.stamps.some((st) => st.source === 'quiz')
+          ? s.member.stamps
+          : [...s.member.stamps, { source: 'quiz', label: 'Which chair are you? quiz', date: today() }]
+        const discounts = [...s.member.discounts.filter((d) => !d.code.startsWith('CHAIR')), { item: c.name, percent: c.discountPct, code }]
+        return { ...s, member: { ...s.member, stamps, discounts, quizResult: chair } }
+      })
+      return { newStamp }
+    },
+    toggleReserveMug: (id) =>
+      setSession((s) => {
+        if (!s.member) return s
+        const r = s.member.reservedMugs
+        return { ...s, member: { ...s.member, reservedMugs: r.includes(id) ? r.filter((x) => x !== id) : [...r, id] } }
       }),
     logout: () => setSession(() => empty),
   }
