@@ -12,11 +12,11 @@ export function StampCard({ stamps }: { stamps: Stamp[] }) {
             className={
               'flex h-14 w-14 items-center justify-center rounded-full border-2 ' +
               (stamp
-                ? 'border-accent bg-accent text-brand-dark'
-                : 'border-dashed border-white/50 text-white/40')
+                ? 'border-white bg-white text-brand'
+                : 'border-dashed border-white/60 text-white/75')
             }
           >
-            {stamp ? <GooseIcon className="h-8 w-8" /> : <span className="text-sm font-semibold">{i + 1}</span>}
+            {stamp ? <GooseIcon className="h-9 w-9" /> : <span className="text-sm font-semibold">{i + 1}</span>}
           </div>
           <span className="sr-only">{stamp ? `Stamp ${i + 1}: ${stamp.label}` : `Stamp ${i + 1}: not yet earned`}</span>
         </li>

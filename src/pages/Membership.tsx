@@ -18,7 +18,7 @@ export function Membership() {
     <div className="space-y-5 p-5">
       <header>
         <p className="text-sm text-ink-soft">Hi {member.name}</p>
-        <h1 className="text-2xl font-bold text-brand">Your membership</h1>
+        <h1 className="text-2xl font-semibold leading-tight text-ink">Your membership</h1>
       </header>
 
       {/* Stamp card */}
@@ -33,7 +33,7 @@ export function Membership() {
             Spend <strong>{formatKr(toStamp)}</strong> more for your next stamp
           </p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuenow={stampPct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress to next stamp">
-            <div className="h-full bg-accent" style={{ width: `${stampPct}%` }} />
+            <div className="h-full bg-white" style={{ width: `${stampPct}%` }} />
           </div>
           {next && (
             <p className="mt-3 text-xs text-white/80">
@@ -45,24 +45,24 @@ export function Membership() {
 
       {/* Overview */}
       <section className="grid grid-cols-2 gap-3" aria-label="Overview">
-        <div className="rounded-card bg-muted p-4">
+        <div className="rounded-card bg-brand-secondary p-4">
           <p className="text-xs text-ink-soft">Saved so far</p>
-          <p className="text-xl font-bold">{formatKr(member.totalSavedKr)}</p>
+          <p className="text-xl font-bold text-brand">{formatKr(member.totalSavedKr)}</p>
         </div>
-        <div className="rounded-card bg-muted p-4">
+        <div className="rounded-card bg-brand-secondary p-4">
           <p className="text-xs text-ink-soft">1 stamp at this level</p>
-          <p className="text-xl font-bold">{formatKr(level.krPerStamp)}</p>
+          <p className="text-xl font-bold text-brand">{formatKr(level.krPerStamp)}</p>
         </div>
       </section>
 
       {/* Card + wallet */}
       <section className="space-y-2">
-        <button onClick={() => setShowCard(true)} className="w-full rounded-full bg-brand py-3 font-semibold text-white">
+        <button onClick={() => setShowCard(true)} className="w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">
           Show membership card
         </button>
         <button
           onClick={() => { setToast('Added to your wallet (demo)'); setTimeout(() => setToast(null), 2500) }}
-          className="w-full rounded-full border-2 border-ink py-3 font-semibold"
+          className="w-full rounded-control border border-brand py-3 text-sm font-bold uppercase tracking-wide text-brand"
         >
           Add to Wallet
         </button>
@@ -73,7 +73,7 @@ export function Membership() {
         <h2 id="levels-heading" className="mb-3 text-lg font-semibold">Levels and benefits</h2>
         <ul className="space-y-3">
           {LEVELS.map((l) => (
-            <li key={l.id} className={'rounded-card border p-4 ' + (l.id === level.id ? 'border-brand bg-brand/5' : 'border-black/10')}>
+            <li key={l.id} className={'rounded-card border p-4 ' + (l.id === level.id ? 'border-brand bg-brand-secondary' : 'border-line')}>
               <div className="flex items-baseline justify-between">
                 <h3 className="font-semibold">{l.name}{l.id === level.id && <span className="ml-2 text-xs text-brand">You are here</span>}</h3>
                 <span className="text-xs text-ink-soft">{formatKr(l.krPerStamp)} per stamp</span>
@@ -99,13 +99,13 @@ export function Membership() {
               ])}
             </div>
             <p className="mt-2 font-mono tracking-widest">{member.memberNumber}</p>
-            <button onClick={() => setShowCard(false)} className="mt-5 w-full rounded-full bg-brand py-3 font-semibold text-white">Close</button>
+            <button onClick={() => setShowCard(false)} className="mt-5 w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">Close</button>
           </div>
         </div>
       )}
 
       {toast && (
-        <div role="status" className="absolute inset-x-6 bottom-24 z-20 rounded-full bg-ink px-4 py-3 text-center text-sm text-white">{toast}</div>
+        <div role="status" className="absolute inset-x-6 bottom-24 z-20 rounded-control bg-ink px-4 py-3 text-center text-sm text-white">{toast}</div>
       )}
     </div>
   )

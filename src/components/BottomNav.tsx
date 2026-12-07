@@ -9,7 +9,7 @@ const items = [
 
 export function BottomNav() {
   return (
-    <nav aria-label="Main" className="border-t border-black/10 bg-surface">
+    <nav aria-label="Main" className="border-t border-line bg-surface">
       <ul className="grid grid-cols-4">
         {items.map((item) => (
           <li key={item.to}>
