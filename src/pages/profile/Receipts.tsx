@@ -18,7 +18,7 @@ export function Receipts() {
     <SubPage title="Receipts">
       {member.receipts.length === 0 ? (
         <div className="mt-10 text-center">
-          <p className="text-base font-semibold text-ink-deep">No receipts yet</p>
+          <p className="text-base font-medium text-ink-deep">No receipts yet</p>
           <p className="mx-auto mt-1 max-w-64 text-sm text-ink-muted">Show your member card when you pay, in store or online, and your receipts appear here.</p>
         </div>
       ) : (
@@ -38,7 +38,7 @@ export function Receipts() {
                       <span className="block text-base">{date(r.date)}</span>
                       <span className="block text-sm text-ink-muted">{r.store}</span>
                     </span>
-                    <span className="text-base font-semibold">{formatKr(receiptTotal(r))}</span>
+                    <span className="text-base font-medium">{formatKr(receiptTotal(r))}</span>
                     <ChevronDownIcon className={'h-5 w-5 text-ink-muted transition-transform duration-200 motion-reduce:transition-none ' + (isOpen ? 'rotate-180' : '')} />
                   </button>
                 </h2>
@@ -52,7 +52,7 @@ export function Receipts() {
                     ))}
                   </ul>
                   {r.stampsEarned > 0 && (
-                    <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-navy">
+                    <p className="mt-3 flex items-center gap-2 text-sm font-medium text-navy">
                       <GooseIcon className="h-5 w-5" /> {r.stampsEarned} stamp earned
                     </p>
                   )}

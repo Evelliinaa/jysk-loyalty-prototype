@@ -40,12 +40,12 @@ export function Profile() {
 
   return (
     <div className="px-5 pb-8 pt-2">
-      <h1 className="text-2xl font-semibold text-ink-deep">{member.name || 'Your profile'}</h1>
+      <h1 className="text-2xl font-medium text-ink-deep">{member.name || 'Your profile'}</h1>
       <p className="mt-1 text-sm text-ink-muted">{getLevel(member.levelId).name} · {member.memberNumber}</p>
 
       {groups.map((g) => (
         <section key={g.title} aria-labelledby={`g-${g.title}`} className="mt-7">
-          <h2 id={`g-${g.title}`} className="text-xs font-semibold uppercase tracking-widest text-ink-muted">{g.title}</h2>
+          <h2 id={`g-${g.title}`} className="text-xs font-medium uppercase tracking-widest text-ink-muted">{g.title}</h2>
           <ul className="mt-2 divide-y divide-hairline border-y border-hairline">
             {g.rows.map((r) => (
               <li key={r.to}>
@@ -61,8 +61,8 @@ export function Profile() {
       ))}
 
       <div className="mt-8 flex flex-col items-start">
-        <button onClick={() => setConfirm('logout')} className="min-h-12 text-base font-semibold text-ink-deep">Log out</button>
-        <button onClick={() => setConfirm('delete')} className="min-h-12 text-base font-semibold text-[#b3261e]">Delete account</button>
+        <button onClick={() => setConfirm('logout')} className="min-h-12 text-base font-medium text-ink-deep">Log out</button>
+        <button onClick={() => setConfirm('delete')} className="min-h-12 text-base font-medium text-[#b3261e]">Delete account</button>
       </div>
 
       {confirm === 'logout' && (

@@ -25,7 +25,7 @@ export function PhoneStep() {
       footer={<PrimaryButton disabled={!valid} onClick={submit}>Send code</PrimaryButton>}
     >
       <form onSubmit={(e) => { e.preventDefault(); submit() }}>
-        <label htmlFor="phone" className="text-sm font-semibold text-ink-deep">Mobile number</label>
+        <label htmlFor="phone" className="text-sm font-medium text-ink-deep">Mobile number</label>
         <div className="mt-2 flex overflow-hidden rounded-control border border-line-strong bg-white focus-within:border-navy focus-within:ring-2 focus-within:ring-navy/20">
           <span className="flex items-center border-r border-line bg-muted px-3 text-ink-deep">+45</span>
           <input

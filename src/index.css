@@ -20,8 +20,8 @@
   --color-ink-soft: #707070;         /* text/secondary */
 
   /* Borders */
-  --color-line: #d4d4d4;             /* borders/decorative */
-  --color-line-strong: #707070;      /* borders/primary */
+  --color-line: #e4e4e4;             /* borders/decorative */
+  --color-line-strong: #8a8d93;      /* borders/primary */
 
   /* Status */
   --color-critical: #c02931;
@@ -36,23 +36,56 @@
   --color-gold-bg: #f7f4e6;
   --color-plus-bg: #e5e5e5;
 
-  /* JYSK+ app screen ("JYSK+ · Member home" in Figma) */
-  --color-cream: #f6f4ef;            /* screen background */
-  --color-navy: #003a70;             /* member card, CTAs */
-  --color-navy-soft: #37658d;        /* unearned stamp dots */
-  --color-ink-deep: #102f49;         /* headings */
-  --color-ink-muted: #60717e;        /* supporting text */
-  --color-sand: #eae6dc;             /* Atelier card */
-  --color-sage: #e6ece3;             /* challenge card */
-  --color-hairline: #dfe4e6;         /* card strokes, nav rule */
+  /* JYSK+ app, "quiet luxury" style (Dec 2026): white, glass, thin lines, JYSK blue as a small accent */
+  --color-cream: #ffffff;            /* screen background */
+  --color-navy: #141518;             /* primary buttons, selected states (near black) */
+  --color-navy-soft: #8a8d93;        /* unearned stamp numbers */
+  --color-ink-deep: #141518;         /* headings and body */
+  --color-ink-muted: #686b72;        /* supporting text (5.3:1 on white) */
+  --color-sand: #f5f2ed;             /* warm panel */
+  --color-sage: #f3f5f2;             /* cool panel */
+  --color-hairline: #ebebeb;         /* thin dividers */
+  --color-glow-warm: #f3dcc0;        /* background glow */
+  --color-glow-cool: #d9e3f2;        /* background glow, from JYSK blue */
 
-  --font-sans: "Open Sans", system-ui, sans-serif;
-  --radius-card: 8px;
-  --radius-control: 5px;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --radius-card: 22px;
+  --radius-control: 14px;
 }
 
 html, body, #root { height: 100%; }
-body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: var(--color-brand-tertiary); }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink-deep); background: #f4f4f2; -webkit-font-smoothing: antialiased; }
+
+/* Page titles use the display serif, light and calm (unlayered on purpose so it wins over weight utilities). */
+h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+
+@layer components {
+/* Frosted "liquid glass" surface. Falls back to near-solid white where blur isn't supported. */
+.glass {
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 10px 40px -12px rgb(20 21 24 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(255 255 255 / 0.94); }
+}
+.glass-dark {
+  background: rgb(20 21 24 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Soft colour glow behind the top of a page (decorative). */
+.glow {
+  background:
+    radial-gradient(60% 45% at 18% 8%, var(--color-glow-warm) 0%, transparent 70%),
+    radial-gradient(55% 40% at 88% 22%, var(--color-glow-cool) 0%, transparent 70%);
+}
+}
 
 @keyframes pop {
   0% { transform: scale(0.4); opacity: 0; }
@@ -71,20 +104,20 @@ body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); backgr
   cursor: pointer;
 }
 .jysk-range::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 2px;
   border-radius: 999px;
   background: linear-gradient(to right, var(--color-navy) var(--fill, 50%), var(--color-hairline) var(--fill, 50%));
 }
 .jysk-range::-webkit-slider-thumb {
   appearance: none;
-  width: 28px; height: 28px; margin-top: -11px; border-radius: 999px;
-  background: #fff; border: 2px solid var(--color-navy);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  width: 26px; height: 26px; margin-top: -12px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--color-line-strong);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
 }
-.jysk-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--color-hairline); }
-.jysk-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--color-navy); }
+.jysk-range::-moz-range-track { height: 2px; border-radius: 999px; background: var(--color-hairline); }
+.jysk-range::-moz-range-progress { height: 2px; border-radius: 999px; background: var(--color-navy); }
 .jysk-range::-moz-range-thumb {
   width: 24px; height: 24px; border-radius: 999px;
-  background: #fff; border: 2px solid var(--color-navy);
+  background: #fff; border: 1px solid var(--color-line-strong);
 }
 .jysk-range:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; border-radius: 8px; }

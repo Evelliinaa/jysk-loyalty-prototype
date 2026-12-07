@@ -18,15 +18,15 @@ export function DoneStep() {
       intro="Here's your first stamp."
       footer={<PrimaryButton onClick={() => { finishOnboarding(); navigate('/', { replace: true }) }}>Go to my home</PrimaryButton>}
     >
-      <div className="rounded-card bg-navy p-5 text-white">
-        <p className="text-lg font-semibold">{count} of {STAMPS_PER_LEVEL} stamps</p>
+      <div className="glass rounded-card p-5">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">{count} of {STAMPS_PER_LEVEL} stamps</p>
         <ol className="mt-4 grid grid-cols-4 gap-3" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected`}>
           {Array.from({ length: STAMPS_PER_LEVEL }, (_, i) => (
             <li
               key={i}
               className={
-                'flex aspect-square items-center justify-center rounded-full border-2 ' +
-                (i < count ? 'animate-[pop_600ms_ease-out] border-white bg-white text-brand' : 'border-dashed border-white/60 text-sm font-semibold text-white/75')
+                'flex aspect-square items-center justify-center rounded-full ' +
+                (i < count ? 'animate-[pop_600ms_ease-out] bg-brand text-white' : 'border border-line-strong/50 text-sm font-light text-navy-soft')
               }
             >
               {i < count ? <GooseIcon className="h-3/5 w-auto" /> : i + 1}

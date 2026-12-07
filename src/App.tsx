@@ -66,7 +66,7 @@ export default function App() {
           path="*"
           element={
             <>
-              {pathname !== '/reels' && <header className="flex items-center gap-4 bg-cream px-5 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+              {pathname !== '/reels' && <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-4 bg-white/35 px-5 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
                 <Link
                   to="/"
                   aria-label="JYSK+ home"
@@ -75,9 +75,9 @@ export default function App() {
                 >
                   <JyskPlusLogo className="h-5" />
                 </Link>
-                <span className="text-[11px] font-semibold uppercase tracking-widest text-navy">Your home. More rewarding.</span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink-muted">Your home. More rewarding.</span>
               </header>}
-              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto')}>
+              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.25rem)] pb-28')}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />

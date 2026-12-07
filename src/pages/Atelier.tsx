@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { CheckIcon } from '../components/CheckIcon'
-import { MugIllustration } from '../components/MugIllustration'
 import { ATELIER } from '../data/home'
 import { formatKr } from '../lib/loyalty'
 import { useSession } from '../lib/session'
@@ -10,33 +9,38 @@ export function Atelier() {
   if (!member) return null
 
   return (
-    <div className="pb-8">
-      <div className="bg-sand px-5 pb-5 pt-4">
-        <Link to="/" className="-ml-3 inline-flex min-h-11 items-center px-3 text-sm font-semibold text-navy">
-          <span aria-hidden="true" className="mr-1">←</span> Home
+    <div className="pb-4">
+      <div className="relative mx-5 mt-2 overflow-hidden rounded-card">
+        <img src={ATELIER.image} alt="Hand-thrown stoneware cups on a garden table" className="h-80 w-full object-cover" />
+        <Link to="/" className="glass absolute left-3 top-3 inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm text-ink-deep">
+          <span aria-hidden="true">←</span> Home
         </Link>
-        <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-navy">Members only · JYSK Atelier</p>
-        <h1 className="mt-1 text-[26px] font-semibold leading-tight text-ink-deep">{ATELIER.collection}</h1>
-        <p className="mt-1 text-sm font-semibold text-ink-deep">by {ATELIER.artist}, {ATELIER.studio}</p>
-        <p className="mt-3 text-sm text-ink-deep">{ATELIER.intro}</p>
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 px-5 pt-5">
+      <div className="px-5 pt-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Members only · JYSK Atelier</p>
+        <h1 className="mt-1 text-[34px] leading-tight text-ink-deep">{ATELIER.collection}</h1>
+        <p className="mt-1 text-sm text-ink-deep">by {ATELIER.artist}, {ATELIER.studio}</p>
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{ATELIER.intro}</p>
+      </div>
+
+      <ul className="mx-5 mt-6 divide-y divide-hairline border-y border-hairline">
         {ATELIER.mugs.map((m) => {
           const reserved = member.reservedMugs.includes(m.id)
           return (
-            <li key={m.id} className="flex flex-col rounded-card border border-hairline bg-white p-3">
-              <div className="flex aspect-square items-center justify-center rounded-control bg-cream">
-                <MugIllustration glaze={m.glaze} className="h-4/5 w-4/5" />
+            <li key={m.id} className="flex items-center gap-4 py-3">
+              <span className="h-10 w-10 shrink-0 rounded-full border border-ink-deep/10" style={{ background: `radial-gradient(circle at 35% 30%, #ffffff66, transparent 60%), ${m.glaze}` }} aria-hidden="true" />
+              <div className="flex-1">
+                <h2 className="text-sm text-ink-deep">{m.name}</h2>
+                <p className="text-sm text-ink-muted">{formatKr(m.price)}</p>
               </div>
-              <h2 className="mt-2 text-sm font-semibold text-ink-deep">{m.name}</h2>
-              <p className="text-sm text-ink-deep">{formatKr(m.price)}</p>
               <button
                 onClick={() => toggleReserveMug(m.id)}
                 aria-pressed={reserved}
+                aria-label={`${reserved ? 'Reserved' : 'Reserve'}: ${m.name}`}
                 className={
-                  'mt-3 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border text-sm font-semibold transition-colors duration-150 ' +
-                  (reserved ? 'border-navy bg-navy text-white' : 'border-navy bg-white text-navy active:bg-navy/10')
+                  'inline-flex min-h-11 min-w-28 items-center justify-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150 ' +
+                  (reserved ? 'border-navy bg-navy text-white' : 'border-ink-deep/20 bg-white text-ink-deep active:bg-sand')
                 }
               >
                 {reserved && <CheckIcon />}

@@ -12,7 +12,7 @@ export function MessageSettings() {
 
   return (
     <>
-      <h2 id="freq" className="text-sm font-semibold text-ink-deep">How often?</h2>
+      <h2 id="freq" className="text-sm font-medium text-ink-deep">How often?</h2>
       <input
         type="range"
         min={0}
@@ -27,13 +27,13 @@ export function MessageSettings() {
       />
       <div className="mt-2 flex justify-between text-sm" aria-hidden="true">
         {FREQ_LABELS.map((l, i) => (
-          <span key={l} className={i === frequency ? 'font-semibold text-navy' : 'text-ink-muted'}>{l}</span>
+          <span key={l} className={i === frequency ? 'font-medium text-navy' : 'text-ink-muted'}>{l}</span>
         ))}
       </div>
 
       {!off && (
         <fieldset className="mt-10">
-          <legend className="text-sm font-semibold text-ink-deep">Where?</legend>
+          <legend className="text-sm font-medium text-ink-deep">Where?</legend>
           <div className="mt-3 flex gap-2">
             {CHANNELS.map((c) => {
               const on = channels.includes(c.id)
@@ -41,7 +41,7 @@ export function MessageSettings() {
                 <label
                   key={c.id}
                   className={
-                    'flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-control border text-sm font-semibold transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy ' +
+                    'flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-control border text-sm font-medium transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy ' +
                     (on ? 'border-navy bg-navy text-white' : 'border-line-strong bg-white text-ink-deep')
                   }
                 >
