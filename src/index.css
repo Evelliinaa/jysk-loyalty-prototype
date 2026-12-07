@@ -48,8 +48,15 @@
   --color-glow-warm: #f3dcc0;        /* background glow */
   --color-glow-cool: #d9e3f2;        /* background glow, from JYSK blue */
 
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  /* Typography: JYSK design system, Open Sans only (Figma "UI Typography" + "Headers & Paragraphs", mobile sizes).
+     UI sizes 10/12/14/16/20/24. Headers (mobile): Lg 32, Md 24, Sm 20, Sub Lg 18, Sub Md 16, all SemiBold, 120% line height.
+     Body 14, Description 16. Weights 400 / 600 / 700 only. */
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --text-3xl: 32px;
+  --text-3xl--line-height: 1.2;
+  --text-2xl--line-height: 1.2;
+  --text-xl--line-height: 1.2;
+  --text-lg--line-height: 1.2;
   --radius-card: 22px;
   --radius-control: 14px;
 }
@@ -57,8 +64,8 @@
 html, body, #root { height: 100%; }
 body { margin: 0; font-family: var(--font-sans); color: var(--color-ink-deep); background: #f4f4f2; -webkit-font-smoothing: antialiased; }
 
-/* Page titles use the display serif, light and calm (unlayered on purpose so it wins over weight utilities). */
-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+/* Page titles: Header Lg (mobile) = Open Sans SemiBold, 120% line height. */
+h1 { font-weight: 600; line-height: 1.2; }
 
 @layer components {
 /* Frosted "liquid glass" surface. Falls back to near-solid white where blur isn't supported. */

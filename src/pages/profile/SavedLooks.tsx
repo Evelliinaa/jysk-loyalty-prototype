@@ -14,9 +14,9 @@ export function SavedLooks() {
     <SubPage title="Saved looks">
       {looks.length === 0 ? (
         <div className="mt-10 text-center">
-          <p className="text-base font-medium text-ink-deep">No saved looks yet</p>
+          <p className="text-base font-semibold text-ink-deep">No saved looks yet</p>
           <p className="mt-1 text-sm text-ink-muted">Tap Save look on a reel to keep it here.</p>
-          <Link to="/reels" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-sm font-medium text-white">
+          <Link to="/reels" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-base font-semibold text-white">
             Watch reels
           </Link>
         </div>
@@ -26,7 +26,7 @@ export function SavedLooks() {
             <li key={r.id} className="relative">
               <Link to={`/reels?look=${r.id}`} className="block overflow-hidden rounded-card bg-white">
                 <img src={r.poster} alt="" className="aspect-[3/4] w-full object-cover" />
-                <span className="block px-3 pt-2 text-sm font-medium leading-tight text-ink-deep">{r.title}</span>
+                <span className="block px-3 pt-2 text-sm font-semibold leading-[1.2] text-ink-deep">{r.title}</span>
                 <span className="block px-3 pb-3 text-xs text-ink-muted">
                   {r.products.length} items · {formatKr(r.products.reduce((s, x) => s + x.price, 0))}
                 </span>

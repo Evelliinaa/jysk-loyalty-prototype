@@ -21,7 +21,7 @@ export function AboutStep() {
         </PrimaryButton>
       }
     >
-      <label htmlFor="name" className="text-sm font-medium text-ink-deep">First name</label>
+      <label htmlFor="name" className="text-sm font-semibold text-ink-deep">First name</label>
       <input
         id="name"
         autoComplete="given-name"

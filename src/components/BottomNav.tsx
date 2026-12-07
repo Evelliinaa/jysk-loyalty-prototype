@@ -20,8 +20,8 @@ export function BottomNav() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                'flex min-h-16 flex-col items-center justify-center gap-1 rounded-[28px] text-[11px] tracking-wide transition-colors duration-150 ' +
-                (dark ? (isActive ? 'font-medium text-white' : 'text-white/85') : isActive ? 'font-medium text-ink-deep' : 'text-ink-muted')
+                'flex min-h-16 flex-col items-center justify-center gap-1 rounded-[28px] text-xs transition-colors duration-150 ' +
+                (dark ? (isActive ? 'font-semibold text-white' : 'text-white/85') : isActive ? 'font-semibold text-ink-deep' : 'text-ink-muted')
               }
             >
               {({ isActive }) => (

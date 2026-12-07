@@ -12,16 +12,16 @@ export function MemberCard({ member }: { member: Member }) {
   return (
     <section aria-labelledby="card-heading" className="glass rounded-card p-5">
       <div className="flex items-center justify-between">
-        <h2 id="card-heading" className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Member card</h2>
+        <h2 id="card-heading" className="text-xs font-semibold uppercase text-ink-muted">Member card</h2>
         <Link to="/membership" className="-my-3 -mr-2 flex min-h-11 items-center gap-1 px-2 text-sm text-ink-deep">
           Benefits <span aria-hidden="true">→</span>
         </Link>
       </div>
 
       <div className="mt-3 flex items-end gap-3">
-        <p className="text-5xl font-light leading-none tracking-tight text-ink-deep" aria-hidden="true">{pad(count)}</p>
-        <p className="text-5xl font-light leading-none tracking-tight text-ink-muted/50" aria-hidden="true">/{pad(STAMPS_PER_LEVEL)}</p>
-        <p className="pb-1 text-xs leading-tight text-ink-muted">Stamps<br />Level {member.levelId}</p>
+        <p className="text-3xl font-semibold leading-[1.2] text-ink-deep" aria-hidden="true">{pad(count)}</p>
+        <p className="text-3xl font-semibold leading-[1.2] text-ink-muted/50" aria-hidden="true">/{pad(STAMPS_PER_LEVEL)}</p>
+        <p className="pb-1 text-xs leading-[1.2] text-ink-muted">Stamps<br />Level {member.levelId}</p>
       </div>
 
       <ol className="mt-5 flex justify-between" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected, level ${member.levelId}`}>
@@ -29,7 +29,7 @@ export function MemberCard({ member }: { member: Member }) {
           <li
             key={i}
             className={
-              'flex h-8 w-8 items-center justify-center rounded-full text-[11px] ' +
+              'flex h-8 w-8 items-center justify-center rounded-full text-xs ' +
               (i < count ? 'bg-brand text-white' : 'border border-line-strong/50 text-navy-soft')
             }
           >
@@ -41,7 +41,7 @@ export function MemberCard({ member }: { member: Member }) {
 
       <div className="mt-5 border-t border-ink-deep/10 pt-4">
         <Barcode value={member.memberNumber} className="h-12 w-full" />
-        <p className="mt-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-muted">Scan in store</p>
+        <p className="mt-1 text-center text-[10px] uppercase text-ink-muted">Scan in store</p>
       </div>
     </section>
   )

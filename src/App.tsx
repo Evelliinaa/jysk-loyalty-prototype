@@ -75,7 +75,6 @@ export default function App() {
                 >
                   <JyskPlusLogo className="h-5" />
                 </Link>
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink-muted">Your home. More rewarding.</span>
               </header>}
               <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.25rem)] pb-28')}>
                 <Routes>

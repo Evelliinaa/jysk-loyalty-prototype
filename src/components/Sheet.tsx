@@ -22,8 +22,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         className="max-h-[85%] w-full overflow-y-auto rounded-t-[28px] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-ink-deep">{title}</h2>
-          <button ref={closeRef} onClick={onClose} aria-label="Close" className="-mr-3 flex h-11 w-11 items-center justify-center rounded-control text-ink-deep active:bg-ink-deep/10">
+          <h2 className="text-xl font-semibold text-ink-deep">{title}</h2>
+          <button ref={closeRef} onClick={onClose} aria-label="Close" className="-mr-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-deep active:bg-ink-deep/10">
             <CloseIcon />
           </button>
         </div>

@@ -53,16 +53,22 @@ export function resultFor(answers: ChairId[]): ChairId {
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || answers.indexOf(a[0]) - answers.indexOf(b[0]))[0][0]
 }
 
+// JYSK Atelier: real collaboration content from evelian (artist, story, products and photos).
+export type AtelierProduct = { id: string; name: string; price: number; description: string; image?: string }
+
 export const ATELIER = {
-  artist: 'Maja Lerke',
-  studio: 'Studio Lerke, Bornholm',
-  collection: 'Tidevand',
-  image: './img/atelier.jpg',
-  intro: 'Hand-thrown stoneware mugs inspired by the Baltic coast. 300 of each, for members first.',
-  mugs: [
-    { id: 'sand', name: 'Tidevand mug, sand', price: 129, glaze: '#d8c3a5' },
-    { id: 'sea', name: 'Tidevand mug, sea', price: 129, glaze: '#5f7f8c' },
-    { id: 'moss', name: 'Tidevand mug, moss', price: 129, glaze: '#7d8a64' },
-    { id: 'clay', name: 'Tidevand mug, clay', price: 139, glaze: '#b0644a' },
-  ],
+  artist: 'Ninna Gøtzsche',
+  studio: 'Jægergårdsgade, Aarhus',
+  tagline: 'Limited-edition ceramics designed in Aarhus, made for everyday homes.',
+  story:
+    'In her Jægergårdsgade workshop, Danish ceramicist Ninna Gøtzsche shapes porcelain inspired by shifting Nordic light and the quiet beauty of imperfection. Together with JYSK, she translated her tactile, sculptural style into a limited, accessible collection, bringing local Danish craft to your daily table.',
+  portrait: './img/atelier/ninna.jpg',
+  image: './img/atelier/hero.jpg',
+  products: [
+    { id: 'tangkrogen', name: 'Tangkrogen Sculptural Vase', price: 249, description: 'Organic stoneware vase with a raw, sand-textured matte glaze inspired by the Aarhus coastline.', image: './img/atelier/tangkrogen-vase.jpg' },
+    { id: 'skumring', name: 'Skumring Morning Mug (Set of 2)', price: 179, description: 'Softly asymmetrical silhouette designed to feel handmade in the palm. Dishwasher safe.', image: './img/atelier/skumring-mug.jpg' },
+    { id: 'kyst', name: 'Kyst Serving Bowl', price: 299, description: 'Wide, shallow centerpiece bowl with subtle glaze variations. No two look exactly alike.', image: './img/atelier/kyst-bowl.jpg' },
+    { id: 'marselis', name: 'Marselis Tea Light Holder', price: 119, description: 'Sculptural stoneware candleholder with a softly rippled surface that catches and reflects warm Nordic light.', image: './img/atelier/marselis-tealight.jpg' },
+    { id: 'brise', name: 'Brise Ceramic Pitcher', price: 229, description: 'Minimalist jug with a tactile unglazed base and smooth matte interior, made for both water and fresh branches.' },
+  ] as AtelierProduct[],
 }

@@ -10,7 +10,7 @@ export function SubPage({ title, children }: { title: string; children: ReactNod
         <Link to="/profile" aria-label="Back to Profile" className="absolute left-0 -ml-3 flex h-11 w-11 items-center justify-center rounded-control text-ink-deep active:bg-ink-deep/10">
           <ChevronLeftIcon />
         </Link>
-        <h1 className="text-lg font-medium text-ink-deep">{title}</h1>
+        <h1 className="text-xl font-semibold text-ink-deep">{title}</h1>
       </div>
       {children}
     </div>
