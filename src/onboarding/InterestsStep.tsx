@@ -1,13 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useSession } from '../lib/session'
 import { Chip, OnboardingLayout, PrimaryButton } from './OnboardingLayout'
-
-const ROOMS = ['Living room', 'Bedroom', 'Kitchen', 'Bathroom', 'Kids room', 'Garden']
-const STYLES = ['Nordic', 'Cosy', 'Minimal', 'Natural']
-
-function toggle(list: string[], value: string) {
-  return list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
-}
+import { ROOMS, STYLES, toggle } from '../data/preferences'
 
 export function InterestsStep() {
   const { member, updatePreferences } = useSession()

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { BagIcon, BookmarkIcon, ChevronDownIcon, PauseIcon, PlayIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
 import { REELS, type Product, type Reel } from '../data/reels'
@@ -13,6 +14,13 @@ export function Reels() {
   const [product, setProduct] = useState<Product | null>(null)
   const [look, setLook] = useState<Reel | null>(null)
   const [toast, setToast] = useState<string | null>(null)
+  // Opened from Profile > Saved looks: jump straight to that look.
+  const [params] = useSearchParams()
+  const startAt = params.get('look')
+  useEffect(() => {
+    const i = REELS.findIndex((r) => r.id === startAt)
+    if (i > 0) feed.current?.children[i]?.scrollIntoView()
+  }, [startAt])
   if (!member) return null
 
   const add = (ids: string[], label: string) => {
