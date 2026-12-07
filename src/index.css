@@ -39,6 +39,16 @@
   --color-gold-bg: #f7f4e6;
   --color-plus-bg: #e5e5e5;
 
+  /* JYSK+ app screen ("JYSK+ · Member home" in Figma) */
+  --color-cream: #f6f4ef;            /* screen background */
+  --color-navy: #003a70;             /* member card, CTAs */
+  --color-navy-soft: #37658d;        /* unearned stamp dots */
+  --color-ink-deep: #102f49;         /* headings */
+  --color-ink-muted: #60717e;        /* supporting text */
+  --color-sand: #eae6dc;             /* Atelier card */
+  --color-sage: #e6ece3;             /* challenge card */
+  --color-hairline: #dfe4e6;         /* card strokes, nav rule */
+
   --font-sans: "Open Sans", system-ui, sans-serif;
   --radius-card: 8px;
   --radius-control: 5px;
@@ -46,3 +56,12 @@
 
 html, body, #root { height: 100%; }
 body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: var(--color-brand-tertiary); }
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

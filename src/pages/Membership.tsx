@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { LEVELS, MOCK_MEMBER, STAMPS_PER_LEVEL } from '../data/membership'
+import { LEVELS, STAMPS_PER_LEVEL } from '../data/membership'
+import { useSession } from '../lib/session'
 import { formatKr, getLevel, getNextLevel, krToNextLevel, krToNextStamp } from '../lib/loyalty'
 import { StampCard } from '../components/StampCard'
 
 export function Membership() {
-  const member = MOCK_MEMBER
+  const member = useSession().member!
   const level = getLevel(member.levelId)
   const next = getNextLevel(member.levelId)
   const [showCard, setShowCard] = useState(false)
