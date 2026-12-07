@@ -28,7 +28,7 @@ export function Quiz() {
         <div className="relative overflow-hidden rounded-card">
           <img src={chair.image} alt="" className="h-72 w-full object-cover" />
           {result.newStamp && (
-            <p className="glass absolute left-3 top-3 flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-medium text-ink-deep">
+            <p className="glass absolute left-3 top-3 flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-ink-deep">
               <span className="flex h-7 w-7 animate-[pop_600ms_ease-out] items-center justify-center rounded-full bg-brand text-white">
                 <GooseIcon className="h-4 w-auto" />
               </span>
@@ -36,8 +36,8 @@ export function Quiz() {
             </p>
           )}
         </div>
-        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">You are</p>
-        <h1 className="mt-1 text-[32px] leading-tight text-ink-deep">{chair.name}</h1>
+        <p className="mt-6 text-xs font-semibold uppercase text-ink-muted">You are</p>
+        <h1 className="mt-1 text-3xl leading-[1.2] text-ink-deep">{chair.name}</h1>
         <p className="mt-2 text-sm text-ink-muted">{chair.description}</p>
 
         <div className="mt-6 flex items-end justify-between border-y border-hairline py-5">
@@ -48,12 +48,12 @@ export function Quiz() {
             </p>
             <p className="mt-1 text-xs text-ink-muted">Applied automatically at checkout</p>
           </div>
-          <p className="text-5xl font-light leading-none tracking-tight text-ink-deep">−{chair.discountPct}%</p>
+          <p className="text-3xl font-semibold leading-[1.2] text-ink-deep">−{chair.discountPct}%</p>
         </div>
 
         <button
           onClick={() => navigate('/', { replace: true })}
-          className="mt-6 min-h-12 w-full rounded-full bg-navy text-sm font-medium text-white transition-opacity duration-150 active:opacity-80"
+          className="mt-6 min-h-12 w-full rounded-full bg-navy text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
         >
           Back to home
         </button>
@@ -65,15 +65,15 @@ export function Quiz() {
   return (
     <div className="px-5 pb-4 pt-2">
       <div className="flex items-center justify-between">
-        <Link to="/" className="-ml-3 flex min-h-11 items-center px-3 text-sm text-ink-deep">Close</Link>
-        <p className="text-sm text-ink-muted" aria-live="polite">Question {step + 1} of {QUIZ.length}</p>
+        <Link to="/" className="-ml-3 flex min-h-11 items-center px-3 text-base text-ink-deep">Close</Link>
+        <p className="text-base text-ink-muted" aria-live="polite">Question {step + 1} of {QUIZ.length}</p>
       </div>
       <div className="mt-1 flex gap-1.5" aria-hidden="true">
         {QUIZ.map((_, i) => <span key={i} className={'h-px flex-1 ' + (i <= step ? 'bg-ink-deep' : 'bg-hairline')} />)}
       </div>
 
       <img src={q.image} alt="" className="mt-5 h-44 w-full rounded-card object-cover" />
-      <h1 className="mt-5 text-[30px] leading-tight text-ink-deep">{q.question}</h1>
+      <h1 className="mt-5 text-3xl leading-[1.2] text-ink-deep">{q.question}</h1>
       <ul className="mt-4 divide-y divide-hairline border-y border-hairline">
         {q.options.map((o) => (
           <li key={o.label}>

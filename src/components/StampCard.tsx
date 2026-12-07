@@ -14,7 +14,7 @@ export function StampCard({ stamps }: { stamps: Stamp[] }) {
               (stamp ? 'bg-brand text-white' : 'border border-line-strong/50 text-navy-soft')
             }
           >
-            {stamp ? <GooseIcon className="h-8 w-8" /> : <span className="text-sm font-light">{i + 1}</span>}
+            {stamp ? <GooseIcon className="h-8 w-8" /> : <span className="text-sm font-semibold">{i + 1}</span>}
           </div>
           <span className="sr-only">{stamp ? `Stamp ${i + 1}: ${stamp.label}` : `Stamp ${i + 1}: not yet earned`}</span>
         </li>

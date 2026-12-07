@@ -11,7 +11,7 @@ function ProductImage({ p, className }: { p: AtelierProduct; className: string }
   return p.image ? (
     <img src={p.image} alt="" className={className + ' object-cover'} />
   ) : (
-    <div className={className + ' flex items-center justify-center bg-sand text-center text-[11px] leading-tight text-ink-muted'}>Photo<br />coming</div>
+    <div className={className + ' flex items-center justify-center bg-sand text-center text-xs leading-[1.2] text-ink-muted'}>Photo<br />coming</div>
   )
 }
 
@@ -31,14 +31,14 @@ export function Atelier() {
       </div>
 
       <div className="px-5 pt-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Members only · JYSK Atelier</p>
-        <h1 className="mt-1 text-[34px] leading-tight text-ink-deep">{ATELIER.artist}</h1>
+        <p className="text-xs font-semibold uppercase text-ink-muted">Members only · JYSK Atelier</p>
+        <h1 className="mt-1 text-3xl leading-[1.2] text-ink-deep">{ATELIER.artist}</h1>
         <p className="mt-2 text-base leading-relaxed text-ink-deep">{ATELIER.tagline}</p>
       </div>
 
       {/* The collection: one row per piece, tap for details and Reserve */}
       <section aria-labelledby="collection-heading" className="px-5 pt-8">
-        <h2 id="collection-heading" className="font-display text-2xl text-ink-deep">The collection</h2>
+        <h2 id="collection-heading" className="font-semibold text-xl text-ink-deep">The collection</h2>
         <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
           {ATELIER.products.map((p) => (
             <li key={p.id}>
@@ -48,7 +48,7 @@ export function Atelier() {
                   <span className="block text-sm text-ink-deep">{p.name}</span>
                   <span className="mt-0.5 block text-sm text-ink-muted">{formatKr(p.price)}</span>
                   {isReserved(p.id) && (
-                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand"><CheckIcon /> Reserved</span>
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand"><CheckIcon /> Reserved</span>
                   )}
                 </span>
                 <ChevronRightIcon className="h-5 w-5 shrink-0 text-ink-muted" />
@@ -61,8 +61,8 @@ export function Atelier() {
 
       {/* Meet the artist */}
       <section aria-labelledby="artist-heading" className="px-5 pt-10">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Meet the artist</p>
-        <h2 id="artist-heading" className="mt-1 font-display text-2xl text-ink-deep">{ATELIER.artist}</h2>
+        <p className="text-xs font-semibold uppercase text-ink-muted">Meet the artist</p>
+        <h2 id="artist-heading" className="mt-1 font-semibold text-xl text-ink-deep">{ATELIER.artist}</h2>
         <img src={ATELIER.portrait} alt={`${ATELIER.artist} in her ceramics workshop`} className="mt-4 aspect-[4/3] w-full rounded-card object-cover" />
         <p className="mt-2 text-xs text-ink-muted">{ATELIER.studio}</p>
         <p className="mt-4 text-sm leading-relaxed text-ink-deep">{ATELIER.story}</p>
@@ -71,13 +71,13 @@ export function Atelier() {
       {open && (
         <Sheet title={open.name} onClose={() => setOpen(null)}>
           <ProductImage p={open} className="mt-2 aspect-square w-full rounded-card" />
-          <p className="mt-4 text-3xl font-light tracking-tight text-ink-deep">{formatKr(open.price)}</p>
+          <p className="mt-4 text-3xl font-semibold text-ink-deep">{formatKr(open.price)}</p>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">{open.description}</p>
           <button
             onClick={() => toggleReserveMug(open.id)}
             aria-pressed={isReserved(open.id)}
             className={
-              'mt-5 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-opacity duration-150 active:opacity-80 ' +
+              'mt-5 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-opacity duration-150 active:opacity-80 ' +
               (isReserved(open.id) ? 'border border-ink-deep/20 bg-white text-ink-deep' : 'bg-navy text-white')
             }
           >

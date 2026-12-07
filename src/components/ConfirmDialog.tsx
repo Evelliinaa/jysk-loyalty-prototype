@@ -28,16 +28,16 @@ export function ConfirmDialog({ title, children, confirmLabel, danger, onConfirm
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-xs rounded-card bg-white p-6 text-center"
       >
-        <h2 id="confirm-title" className="text-lg font-medium text-ink-deep">{title}</h2>
+        <h2 id="confirm-title" className="text-xl font-semibold text-ink-deep">{title}</h2>
         {children && <div id="confirm-body" className="mt-2 text-sm text-ink-muted">{children}</div>}
         <div className="mt-6 space-y-2">
           <button
             onClick={onConfirm}
-            className={'min-h-12 w-full rounded-control text-sm font-medium text-white transition-opacity duration-150 active:opacity-80 ' + (danger ? 'bg-[#b3261e]' : 'bg-navy')}
+            className={'min-h-12 w-full rounded-control text-sm font-semibold text-white transition-opacity duration-150 active:opacity-80 ' + (danger ? 'bg-[#b3261e]' : 'bg-navy')}
           >
             {confirmLabel}
           </button>
-          <button ref={cancelRef} onClick={onCancel} className="min-h-12 w-full rounded-full border border-navy text-sm font-medium text-navy transition-colors duration-150 active:bg-navy/10">
+          <button ref={cancelRef} onClick={onCancel} className="min-h-12 w-full rounded-full border border-navy text-base font-semibold text-navy transition-colors duration-150 active:bg-navy/10">
             Cancel
           </button>
         </div>

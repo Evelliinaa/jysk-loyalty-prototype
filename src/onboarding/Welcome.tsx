@@ -12,8 +12,8 @@ export function Welcome() {
         <span className="glass inline-flex rounded-full px-4 py-2.5"><JyskPlusLogo className="h-5" /></span>
       </div>
       <div className="relative mt-auto px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Your home. More rewarding.</p>
-        <h1 className="mt-3 text-[40px] leading-[1.05] text-ink-deep">Little stamps, lovely rewards.</h1>
+        <p className="text-xs font-semibold uppercase text-ink-muted">Your home. More rewarding.</p>
+        <h1 className="mt-3 text-3xl leading-[1.2] text-ink-deep">Little stamps, lovely rewards.</h1>
         <p className="mt-3 text-sm text-ink-muted">Join free and get your first stamp today.</p>
       </div>
       <div className="relative space-y-3 px-6 pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))]">

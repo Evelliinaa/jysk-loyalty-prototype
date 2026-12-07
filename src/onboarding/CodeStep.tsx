@@ -52,7 +52,7 @@ export function CodeStep() {
             <div
               key={i}
               className={
-                'flex h-14 items-center justify-center rounded-control border bg-white text-2xl font-medium text-ink-deep ' +
+                'flex h-14 items-center justify-center rounded-control border bg-white text-xl font-semibold text-ink-deep ' +
                 (i === code.length ? 'border-navy ring-2 ring-navy/20' : 'border-line-strong')
               }
             >
@@ -71,7 +71,7 @@ export function CodeStep() {
         {seconds > 0 ? (
           <span>Send a new code in {seconds}s</span>
         ) : (
-          <button className="font-medium text-navy underline" onClick={() => { setSeconds(30); setResent(true) }}>
+          <button className="font-semibold text-navy underline" onClick={() => { setSeconds(30); setResent(true) }}>
             Send new code
           </button>
         )}

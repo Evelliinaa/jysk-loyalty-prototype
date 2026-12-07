@@ -32,7 +32,7 @@ How we check: an axe-core scan plus a 44 px tap-target scan on each screen, run 
 - White background with a soft warm/cool glow behind page tops. No coloured blocks.
 - Glass surfaces (`.glass`, `.glass-dark` in src/index.css) for the member card, floating nav and overlays on photos.
 - 1px hairlines instead of filled boxes. Lists are divided rows, not stacked cards.
-- Type: Playfair Display for page titles (h1), Inter for everything else. Large light numbers for key stats.
+- Type: Open Sans only, exactly as the JYSK Figma "UI Typography" and "Headers & Paragraphs" frames (mobile): page titles Header Lg 32 SemiBold; section/card titles Header Sm 20; sub-headers 18/16; body 14; helper 12; labels 10/12 caps; CTAs UI/16 SemiBold. Weights 400/600/700, headers at 120% line height.
 - Colour: near-black for primary actions, JYSK blue (#143C8A) only as a small accent (earned stamps, active nav, progress).
 - Photos: real photography only (stills from the reels videos for now). No illustrations.
 - Buttons are pills in sentence case.

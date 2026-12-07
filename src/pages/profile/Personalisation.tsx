@@ -20,7 +20,7 @@ export function Personalisation() {
       <p className="text-sm text-ink-muted">We use this to pick your ideas and offers. Changes save straight away.</p>
       {groups.map((g) => (
         <section key={g.id} aria-labelledby={`pz-${g.id}`} className="mt-7">
-          <h2 id={`pz-${g.id}`} className="text-sm font-medium text-ink-deep">{g.title}</h2>
+          <h2 id={`pz-${g.id}`} className="text-sm font-semibold text-ink-deep">{g.title}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {g.options.map((o) => <Chip key={o} label={o} selected={g.isOn(o)} onToggle={() => g.set(o)} />)}
           </div>
