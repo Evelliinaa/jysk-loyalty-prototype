@@ -43,7 +43,7 @@ export function Account() {
         <button
           type="submit"
           disabled={!changed}
-          className="min-h-12 w-full rounded-full bg-navy text-base font-semibold text-white transition-opacity duration-150 active:opacity-80 disabled:bg-line disabled:text-ink-muted"
+          className="min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80 disabled:bg-line disabled:text-ink-muted"
         >
           Save
         </button>

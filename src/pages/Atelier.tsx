@@ -78,7 +78,7 @@ export function Atelier() {
             aria-pressed={isReserved(open.id)}
             className={
               'mt-5 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-opacity duration-150 active:opacity-80 ' +
-              (isReserved(open.id) ? 'border border-ink-deep/20 bg-white text-ink-deep' : 'bg-navy text-white')
+              (isReserved(open.id) ? 'border border-ink-deep/20 bg-white text-ink-deep' : 'bg-brand text-white')
             }
           >
             {isReserved(open.id) && <CheckIcon />}

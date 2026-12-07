@@ -46,7 +46,8 @@
   --color-sage: #f3f5f2;             /* cool panel */
   --color-hairline: #ebebeb;         /* thin dividers */
   --color-glow-warm: #f3dcc0;        /* background glow */
-  --color-glow-cool: #d9e3f2;        /* background glow, from JYSK blue */
+  --color-glow-cool: #d9e3f2;
+  --color-line-control: #d0d1d3;     /* control borders, unearned stamps (Figma border/control) */        /* background glow, from JYSK blue */
 
   /* Typography: JYSK design system, Open Sans only (Figma "UI Typography" + "Headers & Paragraphs", mobile sizes).
      UI sizes 10/12/14/16/20/24. Headers (mobile): Lg 32, Md 24, Sm 20, Sub Lg 18, Sub Md 16, all SemiBold, 120% line height.
@@ -78,6 +79,11 @@ h1 { font-weight: 600; line-height: 1.2; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgb(255 255 255 / 0.94); }
+}
+.nav-light {
+  background: #fff;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 10px 40px -12px rgb(20 20 23 / 0.14);
 }
 .glass-dark {
   background: rgb(20 21 24 / 0.45);

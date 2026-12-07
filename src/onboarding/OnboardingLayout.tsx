@@ -57,7 +57,7 @@ export function PrimaryButton({ children, disabled, onClick, type = 'button' }: 
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className="min-h-12 w-full rounded-full bg-navy py-3.5 text-base font-semibold text-white transition-opacity duration-150 active:opacity-80 disabled:cursor-not-allowed disabled:bg-hairline disabled:text-ink-muted"
+      className="min-h-12 w-full rounded-full bg-brand py-3 text-base font-semibold text-white transition-opacity duration-150 active:opacity-80 disabled:cursor-not-allowed disabled:bg-hairline disabled:text-ink-muted"
     >
       {children}
     </button>
@@ -66,7 +66,7 @@ export function PrimaryButton({ children, disabled, onClick, type = 'button' }: 
 
 export function SecondaryButton({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
   return (
-    <button onClick={onClick} className="min-h-12 w-full rounded-full border border-ink-deep/20 bg-white py-3.5 text-base font-semibold text-ink-deep transition-colors duration-150 active:bg-sand">
+    <button onClick={onClick} className="min-h-12 w-full rounded-full border border-line-control bg-white py-3 text-base font-semibold text-ink-deep transition-colors duration-150 active:bg-sand">
       {children}
     </button>
   )

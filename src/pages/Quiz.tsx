@@ -53,7 +53,7 @@ export function Quiz() {
 
         <button
           onClick={() => navigate('/', { replace: true })}
-          className="mt-6 min-h-12 w-full rounded-full bg-navy text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
+          className="mt-6 min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
         >
           Back to home
         </button>

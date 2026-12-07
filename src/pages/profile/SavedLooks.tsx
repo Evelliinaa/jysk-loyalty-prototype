@@ -16,7 +16,7 @@ export function SavedLooks() {
         <div className="mt-10 text-center">
           <p className="text-base font-semibold text-ink-deep">No saved looks yet</p>
           <p className="mt-1 text-sm text-ink-muted">Tap Save look on a reel to keep it here.</p>
-          <Link to="/reels" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-base font-semibold text-white">
+          <Link to="/reels" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-brand px-6 text-base font-semibold text-white">
             Watch reels
           </Link>
         </div>

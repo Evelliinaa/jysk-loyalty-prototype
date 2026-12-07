@@ -56,7 +56,7 @@ export function Reels() {
 
       {/* Basket count, top right */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <h1 className="text-xl font-semibold text-white drop-shadow">Reels</h1>
+        <h1 className="text-xl font-semibold text-white drop-shadow">Inspiration</h1>
         <p className="flex min-h-11 items-center gap-1.5 glass-dark rounded-full px-3 text-base font-semibold text-white" aria-live="polite">
           <BagIcon className="h-5 w-5" />
           <span>{member.basket.length}</span>
@@ -71,7 +71,7 @@ export function Reels() {
           <p className="text-xs text-ink-muted">Placeholder product and price</p>
           <button
             onClick={() => add([product.id], `${product.name} added to basket`)}
-            className="mt-4 min-h-12 w-full rounded-full bg-navy text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
+            className="mt-4 min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
           >
             Add to basket
           </button>
@@ -96,7 +96,7 @@ export function Reels() {
           <p className="text-xs text-ink-muted">Placeholder products and prices. Every 300 kr. at Level 1 counts towards a stamp.</p>
           <button
             onClick={() => add(look.products.map((x) => x.id), `${look.products.length} items added to basket`)}
-            className="mt-4 min-h-12 w-full rounded-full bg-navy text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
+            className="mt-4 min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
           >
             Add all to basket
           </button>

@@ -73,7 +73,7 @@ export function Membership() {
 
       {/* Card + wallet */}
       <section className="space-y-2">
-        <button ref={openerRef} onClick={() => setShowCard(true)} className="min-h-12 w-full rounded-full bg-navy py-3 text-base font-semibold text-white transition-opacity duration-150 active:opacity-80">
+        <button ref={openerRef} onClick={() => setShowCard(true)} className="min-h-12 w-full rounded-full bg-brand py-3 text-base font-semibold text-white transition-opacity duration-150 active:opacity-80">
           Show membership card
         </button>
         <button
@@ -113,7 +113,7 @@ export function Membership() {
             <p className="text-xs font-semibold uppercase text-ink-muted">JYSK+ · {level.name}</p>
             <p className="mt-1 font-semibold text-xl text-ink-deep">{member.name}</p>
             <div className="mt-4"><Barcode value={member.memberNumber} className="h-20 w-full" /></div>
-            <button ref={closeRef} onClick={() => setShowCard(false)} className="mt-5 min-h-12 w-full rounded-full bg-navy py-3 text-base font-semibold text-white">Close</button>
+            <button ref={closeRef} onClick={() => setShowCard(false)} className="mt-5 min-h-12 w-full rounded-full bg-brand py-3 text-base font-semibold text-white">Close</button>
           </div>
         </div>
       )}

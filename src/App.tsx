@@ -66,17 +66,17 @@ export default function App() {
           path="*"
           element={
             <>
-              {pathname !== '/reels' && <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-4 bg-white/35 px-5 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
+              {pathname !== '/reels' && <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-4 bg-white/[0.62] px-5 pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl">
                 <Link
                   to="/"
                   aria-label="JYSK+ home"
                   onClick={() => mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="-mx-2 flex min-h-11 items-center rounded-control px-2 focus-visible:outline-2 focus-visible:outline-navy"
                 >
-                  <JyskPlusLogo className="h-5" />
+                  <JyskPlusLogo className="h-6" />
                 </Link>
               </header>}
-              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.25rem)] pb-28')}>
+              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
