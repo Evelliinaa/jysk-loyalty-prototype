@@ -9,9 +9,9 @@ const items = [
 ]
 
 export function BottomNav() {
-  // Solid white bar on every tab, including over the Inspiration videos (per Figma).
-  const dark = false
   const path = useLocation().pathname
+  // Over the full-screen videos the bar is dark glass, like before.
+  const dark = path === '/reels'
   // The quiz is a focused full-screen flow without the bar (per Figma).
   if (path === '/quiz') return null
   // Atelier is opened from Home, so Home stays highlighted there.
