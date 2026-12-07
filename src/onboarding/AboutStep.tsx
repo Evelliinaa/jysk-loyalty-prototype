@@ -30,7 +30,7 @@ export function AboutStep() {
         className="mt-2 w-full rounded-control border border-line-strong bg-white px-3 py-3 outline-none focus:border-navy focus:ring-2 focus:ring-navy/20"
       />
 
-      <label className="mt-6 flex items-center gap-3 text-sm text-ink-deep">
+      <label className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink-deep">
         <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="h-5 w-5 shrink-0 accent-navy" />
         <span>I accept the membership terms and privacy policy</span>
       </label>

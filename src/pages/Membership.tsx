@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LEVELS, STAMPS_PER_LEVEL } from '../data/membership'
 import { useSession } from '../lib/session'
 import { formatKr, getLevel, getNextLevel, krToNextLevel, krToNextStamp } from '../lib/loyalty'
@@ -10,6 +10,18 @@ export function Membership() {
   const next = getNextLevel(member.levelId)
   const [showCard, setShowCard] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const openerRef = useRef<HTMLButtonElement>(null)
+
+  // Dialog: focus the close button on open, close on Escape, return focus to the opener.
+  useEffect(() => {
+    if (!showCard) return
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setShowCard(false)
+    window.addEventListener('keydown', onKey)
+    const opener = openerRef.current
+    return () => { window.removeEventListener('keydown', onKey); opener?.focus() }
+  }, [showCard])
 
   const toStamp = krToNextStamp(level, member.krTowardsNextStamp)
   const toLevel = krToNextLevel(level, member.stamps.length, member.krTowardsNextStamp)
@@ -47,23 +59,23 @@ export function Membership() {
       {/* Overview */}
       <section className="grid grid-cols-2 gap-3" aria-label="Overview">
         <div className="rounded-card bg-brand-secondary p-4">
-          <p className="text-xs text-ink-soft">Saved so far</p>
+          <p className="text-xs text-ink-deep">Saved so far</p>
           <p className="text-xl font-bold text-brand">{formatKr(member.totalSavedKr)}</p>
         </div>
         <div className="rounded-card bg-brand-secondary p-4">
-          <p className="text-xs text-ink-soft">1 stamp at this level</p>
+          <p className="text-xs text-ink-deep">1 stamp at this level</p>
           <p className="text-xl font-bold text-brand">{formatKr(level.krPerStamp)}</p>
         </div>
       </section>
 
       {/* Card + wallet */}
       <section className="space-y-2">
-        <button onClick={() => setShowCard(true)} className="w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">
+        <button ref={openerRef} onClick={() => setShowCard(true)} className="min-h-12 w-full rounded-control transition-opacity duration-150 active:opacity-80 bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">
           Show membership card
         </button>
         <button
           onClick={() => { setToast('Added to your wallet (demo)'); setTimeout(() => setToast(null), 2500) }}
-          className="w-full rounded-control border border-brand py-3 text-sm font-bold uppercase tracking-wide text-brand"
+          className="min-h-12 w-full rounded-control border border-brand transition-colors duration-150 active:bg-brand/10 py-3 text-sm font-bold uppercase tracking-wide text-brand"
         >
           Add to Wallet
         </button>
@@ -77,9 +89,9 @@ export function Membership() {
             <li key={l.id} className={'rounded-card border p-4 ' + (l.id === level.id ? 'border-brand bg-brand-secondary' : 'border-line')}>
               <div className="flex items-baseline justify-between">
                 <h3 className="font-semibold">{l.name}{l.id === level.id && <span className="ml-2 text-xs text-brand">You are here</span>}</h3>
-                <span className="text-xs text-ink-soft">{formatKr(l.krPerStamp)} per stamp</span>
+                <span className="text-xs text-ink-deep">{formatKr(l.krPerStamp)} per stamp</span>
               </div>
-              <ul className="mt-2 list-disc pl-5 text-sm text-ink-soft">
+              <ul className="mt-2 list-disc pl-5 text-sm text-ink-deep">
                 {l.benefits.map((b) => <li key={b}>{b}</li>)}
               </ul>
             </li>
@@ -100,7 +112,7 @@ export function Membership() {
               ])}
             </div>
             <p className="mt-2 font-mono tracking-widest">{member.memberNumber}</p>
-            <button onClick={() => setShowCard(false)} className="mt-5 w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">Close</button>
+            <button ref={closeRef} onClick={() => setShowCard(false)} className="mt-5 min-h-12 w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">Close</button>
           </div>
         </div>
       )}
