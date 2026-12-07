@@ -26,8 +26,8 @@ export function PhoneStep() {
     >
       <form onSubmit={(e) => { e.preventDefault(); submit() }}>
         <label htmlFor="phone" className="text-sm font-semibold text-ink-deep">Mobile number</label>
-        <div className="mt-2 flex overflow-hidden rounded-control border border-line-strong bg-white focus-within:border-navy focus-within:ring-2 focus-within:ring-navy/20">
-          <span className="flex items-center border-r border-line bg-muted px-3 text-ink-deep">+45</span>
+        <div className="mt-2 flex overflow-hidden rounded-control border border-line-control bg-white focus-within:border-navy focus-within:ring-2 focus-within:ring-navy/20">
+          <span className="flex items-center border-r border-hairline bg-sand px-3 text-base text-ink-deep">+45</span>
           <input
             id="phone"
             inputMode="numeric"

@@ -27,7 +27,7 @@ export function AboutStep() {
         autoComplete="given-name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        className="mt-2 w-full rounded-control border border-line-strong bg-white px-3 py-3 outline-none focus:border-navy focus:ring-2 focus:ring-navy/20"
+        className="mt-2 w-full rounded-control border border-line-control bg-white px-3 py-3 text-base outline-none focus:border-navy focus:ring-2 focus:ring-navy/20"
       />
 
       <label className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink-deep">

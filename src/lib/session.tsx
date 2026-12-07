@@ -8,13 +8,15 @@ import { MOCK_RECEIPTS, type Receipt } from '../data/receipts'
   No real SMS or backend: any 6-digit code is accepted.
 */
 
-export type Frequency = 0 | 1 | 2 // 0 = never, 1 = monthly, 2 = weekly
+export type Frequency = 0 | 1 | 2 // index into FREQ_LABELS: 0 = never, 1 = weekly, 2 = monthly
 export type Channel = 'push' | 'email' | 'sms'
 
 export type Preferences = {
-  rooms: string[]
-  styles: string[]
+  goals: string[]
+  priorities: string[]
+  discover: string[]
   budget: string | null
+  topics: string[]
   frequency: Frequency
   channels: Channel[]
 }
@@ -50,7 +52,7 @@ type Session = {
 const KEY = 'jysk-loyalty-session'
 const empty: Session = { pendingPhone: null, mode: null, member: null, onboarded: false }
 
-export const defaultPreferences: Preferences = { rooms: [], styles: [], budget: null, frequency: 1, channels: ['push'] }
+export const defaultPreferences: Preferences = { goals: [], priorities: [], discover: [], budget: null, frequency: 1, topics: [], channels: ['push'] }
 
 function load(): Session {
   try {
@@ -58,7 +60,7 @@ function load(): Session {
     if (!raw) return empty
     const s: Session = { ...empty, ...JSON.parse(raw) }
     // Older saved sessions lack the step 3 fields.
-    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult && s.member.quizResult in CHAIRS ? s.member.quizResult : null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult && s.member.quizResult in CHAIRS ? s.member.quizResult : null, reservedMugs: s.member.reservedMugs ?? [], preferences: { ...defaultPreferences, ...s.member.preferences }, basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
     return s
   } catch {
     return empty
@@ -117,7 +119,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           member: {
             ...MOCK_MEMBER,
             phone,
-            preferences: { ...defaultPreferences, rooms: ['Living room'], styles: ['Nordic'] },
+            preferences: { ...defaultPreferences, goals: ['Refreshing my interior'], priorities: ['Durability'], discover: ['Styling tips'], topics: ['Personalised offers & discounts', 'JYSK Atelier & limited editions'] },
             discounts: [{ item: CHAIRS.dining.name, percent: 15, code: 'CHAIR15-DIN' }],
             quizResult: 'dining',
             reservedMugs: [],

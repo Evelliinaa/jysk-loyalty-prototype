@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { CheckIcon } from '../components/CheckIcon'
 import { ChevronRightIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
@@ -23,17 +22,13 @@ export function Atelier() {
 
   return (
     <div className="pb-4">
-      <div className="relative mx-5 mt-2 overflow-hidden rounded-card">
-        <img src={ATELIER.image} alt="Porcelain bowls with soft blue glaze by Ninna Gøtzsche" className="h-72 w-full object-cover" />
-        <Link to="/" className="glass absolute left-3 top-3 inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm text-ink-deep">
-          <span aria-hidden="true">←</span> Home
-        </Link>
+      <div className="mx-5 mt-4 overflow-hidden rounded-card">
+        <img src={ATELIER.image} alt="Porcelain pitcher and cups by Ninna Gøtzsche" className="h-72 w-full object-cover" />
       </div>
 
       <div className="px-5 pt-6">
-        <p className="text-xs font-semibold uppercase text-ink-muted">Members only · JYSK Atelier</p>
-        <h1 className="mt-1 text-3xl leading-[1.2] text-ink-deep">{ATELIER.artist}</h1>
-        <p className="mt-2 text-base leading-relaxed text-ink-deep">{ATELIER.tagline}</p>
+        <h1 className="text-3xl leading-[1.2] text-ink-deep">{ATELIER.artist}</h1>
+        <p className="mt-2 text-base leading-normal text-ink-deep">{ATELIER.tagline}</p>
       </div>
 
       {/* The collection: one row per piece, tap for details and Reserve */}
@@ -78,7 +73,7 @@ export function Atelier() {
             aria-pressed={isReserved(open.id)}
             className={
               'mt-5 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-opacity duration-150 active:opacity-80 ' +
-              (isReserved(open.id) ? 'border border-ink-deep/20 bg-white text-ink-deep' : 'bg-navy text-white')
+              (isReserved(open.id) ? 'border border-ink-deep/20 bg-white text-ink-deep' : 'bg-brand text-white')
             }
           >
             {isReserved(open.id) && <CheckIcon />}

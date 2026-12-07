@@ -46,7 +46,9 @@
   --color-sage: #f3f5f2;             /* cool panel */
   --color-hairline: #ebebeb;         /* thin dividers */
   --color-glow-warm: #f3dcc0;        /* background glow */
-  --color-glow-cool: #d9e3f2;        /* background glow, from JYSK blue */
+  --color-glow-cool: #d9e3f2;
+  --color-line-control: #d0d1d3;
+  --color-tint: #ecf1f8;             /* light blue card surface (Figma #ECF1F8) */     /* control borders, unearned stamps (Figma border/control) */        /* background glow, from JYSK blue */
 
   /* Typography: JYSK design system, Open Sans only (Figma "UI Typography" + "Headers & Paragraphs", mobile sizes).
      UI sizes 10/12/14/16/20/24. Headers (mobile): Lg 32, Md 24, Sm 20, Sub Lg 18, Sub Md 16, all SemiBold, 120% line height.
@@ -78,6 +80,11 @@ h1 { font-weight: 600; line-height: 1.2; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgb(255 255 255 / 0.94); }
+}
+.nav-light {
+  background: #fff;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 10px 40px -12px rgb(20 20 23 / 0.14);
 }
 .glass-dark {
   background: rgb(20 21 24 / 0.45);
@@ -117,14 +124,13 @@ h1 { font-weight: 600; line-height: 1.2; }
 }
 .jysk-range::-webkit-slider-thumb {
   appearance: none;
-  width: 26px; height: 26px; margin-top: -12px; border-radius: 999px;
-  background: #fff; border: 1px solid var(--color-line-strong);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  width: 24px; height: 24px; margin-top: -11px; border-radius: 999px;
+  background: #fff; border: 2px solid var(--color-navy);
 }
 .jysk-range::-moz-range-track { height: 2px; border-radius: 999px; background: var(--color-hairline); }
 .jysk-range::-moz-range-progress { height: 2px; border-radius: 999px; background: var(--color-navy); }
 .jysk-range::-moz-range-thumb {
-  width: 24px; height: 24px; border-radius: 999px;
-  background: #fff; border: 1px solid var(--color-line-strong);
+  width: 20px; height: 20px; border-radius: 999px;
+  background: #fff; border: 2px solid var(--color-navy);
 }
 .jysk-range:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; border-radius: 8px; }

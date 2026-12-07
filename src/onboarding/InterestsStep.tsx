@@ -1,45 +1,55 @@
 import { useNavigate } from 'react-router-dom'
-import { useSession } from '../lib/session'
-import { Chip, OnboardingLayout, PrimaryButton } from './OnboardingLayout'
-import { ROOMS, STYLES, toggle } from '../data/preferences'
+import { useSession, type Preferences } from '../lib/session'
+import { Chip, OnboardingLayout, PrimaryButton, SecondaryButton } from './OnboardingLayout'
+import { DISCOVER, GOALS, PRIORITIES, toggle } from '../data/preferences'
+
+type Key = 'goals' | 'priorities' | 'discover'
+export const INTEREST_GROUPS: { key: Key; title: string; options: string[] }[] = [
+  { key: 'goals', title: 'What would you like to achieve?', options: GOALS },
+  { key: 'priorities', title: 'What matters most when you shop?', options: PRIORITIES },
+  { key: 'discover', title: 'What would you like to discover?', options: DISCOVER },
+]
+
+/** Three chip groups, shared with Profile > Personalisation. */
+export function InterestGroups({ p, update }: { p: Preferences; update: (patch: Partial<Preferences>) => void }) {
+  return (
+    <div className="space-y-7">
+      {INTEREST_GROUPS.map((g) => (
+        <section key={g.key} aria-labelledby={`ig-${g.key}`}>
+          <h2 id={`ig-${g.key}`} className="text-sm font-semibold text-ink-deep">{g.title}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {g.options.map((o) => (
+              <Chip key={o} size="sm" label={o} selected={p[g.key].includes(o)} onToggle={() => update({ [g.key]: toggle(p[g.key], o) })} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
 
 export function InterestsStep() {
   const { member, updatePreferences } = useSession()
   const navigate = useNavigate()
   if (!member) return null
   const p = member.preferences
+  const any = p.goals.length + p.priorities.length + p.discover.length > 0
 
   return (
     <OnboardingLayout
       step={2}
-      title="What do you like?"
-      intro="Pick a few. We'll tailor your ideas."
+      title="Let's get to know your home"
+      intro="Select all that apply."
       footer={
         <>
-          <PrimaryButton disabled={!p.rooms.length && !p.styles.length} onClick={() => navigate('/onboarding/contact')}>
-            Continue
-          </PrimaryButton>
-          <button
-            onClick={() => { updatePreferences({ rooms: [], styles: [], budget: null }); navigate('/onboarding/contact') }}
-            className="min-h-11 w-full text-sm font-semibold text-navy underline"
-          >
+          <PrimaryButton disabled={!any} onClick={() => navigate('/onboarding/contact')}>Continue</PrimaryButton>
+          <SecondaryButton onClick={() => { updatePreferences({ goals: [], priorities: [], discover: [], budget: null }); navigate('/onboarding/contact') }}>
             Skip for now
-          </button>
+          </SecondaryButton>
         </>
       }
     >
-      <section aria-labelledby="rooms">
-        <h2 id="rooms" className="text-sm font-semibold text-ink-deep">Rooms</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {ROOMS.map((r) => <Chip key={r} label={r} selected={p.rooms.includes(r)} onToggle={() => updatePreferences({ rooms: toggle(p.rooms, r) })} />)}
-        </div>
-      </section>
-      <section aria-labelledby="styles" className="mt-8">
-        <h2 id="styles" className="text-sm font-semibold text-ink-deep">Style</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {STYLES.map((s) => <Chip key={s} label={s} selected={p.styles.includes(s)} onToggle={() => updatePreferences({ styles: toggle(p.styles, s) })} />)}
-        </div>
-      </section>
+      <InterestGroups p={p} update={updatePreferences} />
     </OnboardingLayout>
   )
 }

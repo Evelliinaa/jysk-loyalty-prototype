@@ -19,7 +19,7 @@ function pattern(code: string): string {
   return bits + '101'
 }
 
-export function Barcode({ value, className = 'h-16 w-full' }: { value: string; className?: string }) {
+export function Barcode({ value, className = 'h-16 w-full', showDigits = true }: { value: string; className?: string; showDigits?: boolean }) {
   const code = ean13(value)
   const bits = pattern(code)
   return (
@@ -28,9 +28,11 @@ export function Barcode({ value, className = 'h-16 w-full' }: { value: string; c
         <rect width="100%" height="100%" fill="#fff" />
         {bits.split('').map((b, i) => (b === '1' ? <rect key={i} x={i + 9} y={2} width={1} height={46} fill="#000" /> : null))}
       </svg>
-      <figcaption className="mt-1 text-center text-xs tabular-nums text-ink">
-        {code[0]} {code.slice(1, 7)} {code.slice(7)}
-      </figcaption>
+      {showDigits && (
+        <figcaption className="mt-1 text-center text-xs tabular-nums text-ink">
+          {code[0]} {code.slice(1, 7)} {code.slice(7)}
+        </figcaption>
+      )}
     </figure>
   )
 }

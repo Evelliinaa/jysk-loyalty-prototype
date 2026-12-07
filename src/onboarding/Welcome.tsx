@@ -1,22 +1,24 @@
 import { useNavigate } from 'react-router-dom'
+import { GooseIcon } from '../components/GooseIcon'
 import { JyskPlusLogo } from '../components/JyskPlusLogo'
 import { PrimaryButton, SecondaryButton } from './OnboardingLayout'
 
+// Matches evelian's Figma frame "01 Welcome": pale blue goose flush left, fading into white over its full height.
 export function Welcome() {
   const navigate = useNavigate()
   return (
-    <main className="relative flex h-full flex-col bg-white">
-      <img src="./img/welcome.jpg" alt="" className="absolute inset-0 h-[68%] w-full object-cover" />
-      <div className="absolute inset-x-0 top-[38%] h-[30%] bg-gradient-to-b from-transparent to-white" aria-hidden="true" />
-      <div className="relative px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
-        <span className="glass inline-flex rounded-full px-4 py-2.5"><JyskPlusLogo className="h-5" /></span>
+    <main className="relative flex h-full flex-col overflow-hidden bg-white">
+      <div className="absolute -left-[7px] -top-[7px] h-[68%]" aria-hidden="true">
+        <GooseIcon flush className="h-full w-auto text-glow-cool" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/0 to-white" />
       </div>
-      <div className="relative mt-auto px-6">
-        <p className="text-xs font-semibold uppercase text-ink-muted">Your home. More rewarding.</p>
-        <h1 className="mt-3 text-3xl leading-[1.2] text-ink-deep">Little stamps, lovely rewards.</h1>
-        <p className="mt-3 text-sm text-ink-muted">Join free and get your first stamp today.</p>
+      <div className="relative mt-auto px-[27px]">
+        <h1>
+          <JyskPlusLogo className="h-[45px]" />
+        </h1>
+        <p className="mt-[13.5px] text-[18px] leading-[1.5] text-ink-muted">Join for free, get your benefits.</p>
       </div>
-      <div className="relative space-y-3 px-6 pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="relative space-y-3 px-6 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <PrimaryButton onClick={() => navigate('/login/phone?mode=signup')}>Become a member</PrimaryButton>
         <SecondaryButton onClick={() => navigate('/login/phone?mode=login')}>I'm already a member</SecondaryButton>
       </div>
