@@ -37,7 +37,10 @@ export function Home() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute -left-[121px] -top-[98px] h-[391px] w-[638px] rounded-full bg-glow-cool/35 blur-[45px]" aria-hidden="true" />
+      {/* The glow is wider than the screen, so it sits in a clipping box: otherwise the page could be dragged sideways. */}
+      <div className="pointer-events-none absolute inset-x-0 -top-[150px] h-[600px] overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-[121px] top-[52px] h-[391px] w-[638px] rounded-full bg-glow-cool/35 blur-[45px]" />
+      </div>
       <div className="relative space-y-3.5 px-5 pb-4 pt-6">
         <header>
           <h1 className="text-3xl leading-[1.2] text-ink-deep">Hello, {member.name}</h1>

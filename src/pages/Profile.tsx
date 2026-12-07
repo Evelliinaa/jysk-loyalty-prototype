@@ -41,7 +41,9 @@ export function Profile() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute -left-[150px] -top-[110px] h-[227px] w-[638px] rounded-full bg-glow-cool/35 blur-[45px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 -top-[160px] h-[450px] overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-[150px] top-[50px] h-[227px] w-[638px] rounded-full bg-glow-cool/35 blur-[45px]" />
+      </div>
     <div className="relative px-5 pb-8 pt-4">
       <header className="text-right">
         <h1 className="text-3xl font-semibold text-ink-deep">{member.name || 'Your profile'}</h1>
