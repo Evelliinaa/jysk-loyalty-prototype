@@ -1,20 +1,48 @@
 @import "tailwindcss";
+@import "@fontsource/open-sans/400.css";
+@import "@fontsource/open-sans/600.css";
+@import "@fontsource/open-sans/700.css";
 
 /*
-  Design tokens. PLACEHOLDER values until the Figma design system is read;
-  every colour/font in the app comes from here, so swapping them restyles everything.
+  Design tokens from the JYSK Figma design system (file "jysk", page "design"):
+  semantic colours based on Blueline, and Open Sans UI typography.
+  Every colour/font in the app comes from here.
 */
 @theme {
-  --color-brand: #143c8a;        /* JYSK blue (placeholder) */
-  --color-brand-dark: #0b2a66;
-  --color-accent: #f2c230;       /* highlight for earned stamps (placeholder) */
-  --color-surface: #ffffff;
-  --color-muted: #f3f4f6;
-  --color-ink: #1a1a1a;
-  --color-ink-soft: #5b6270;
-  --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --radius-card: 16px;
+  /* Surface / Brand */
+  --color-brand: #143c8a;            /* surface/brand/primary, text/highlight */
+  --color-brand-secondary: #e4ecf3;  /* surface/brand/secondary */
+  --color-brand-tertiary: #f5f7fa;   /* surface/brand/tertiary */
+
+  /* Surface */
+  --color-surface: #ffffff;          /* surface/primary */
+  --color-muted: #f5f5f5;            /* surface/secondary */
+
+  /* Text */
+  --color-ink: #000000;              /* text/primary */
+  --color-ink-soft: #707070;         /* text/secondary */
+
+  /* Borders */
+  --color-line: #d4d4d4;             /* borders/decorative */
+  --color-line-strong: #707070;      /* borders/primary */
+
+  /* Status */
+  --color-critical: #c02931;
+  --color-critical-bg: #f8dddd;
+  --color-success: #20873e;
+  --color-success-bg: #e8f7de;
+  --color-warning: #ffcb05;
+  --color-warning-bg: #fff0b8;
+
+  /* Badge (marketing) */
+  --color-gold: #786e39;
+  --color-gold-bg: #f7f4e6;
+  --color-plus-bg: #e5e5e5;
+
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --radius-card: 8px;
+  --radius-control: 5px;
 }
 
 html, body, #root { height: 100%; }
-body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: #e5e7eb; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: var(--color-brand-tertiary); }
