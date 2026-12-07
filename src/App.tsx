@@ -78,7 +78,7 @@ export default function App() {
                   <JyskPlusLogo className="h-6" />
                 </Link>
               </header>}
-              <main ref={mainRef} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
+              <main ref={mainRef} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
