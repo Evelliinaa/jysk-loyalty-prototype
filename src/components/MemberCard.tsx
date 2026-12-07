@@ -15,10 +15,9 @@ export function MemberCard({ member }: { member: Member }) {
         <p className="text-xs text-ink-muted">Level {member.levelId}</p>
       </div>
 
-      <div className="mt-5 flex items-end gap-3">
-        <p className="text-3xl font-semibold leading-[1.2] text-ink-deep" aria-hidden="true">{pad(count)}</p>
-        <p className="text-3xl font-semibold leading-[1.2] text-ink-muted/50" aria-hidden="true">/{pad(STAMPS_PER_LEVEL)}</p>
-        <p className="pb-1 text-xs leading-[1.2] text-ink-muted">Stamps<br />Level {member.levelId}</p>
+      <div className="mt-5 flex items-end gap-2" aria-hidden="true">
+        <p className="text-2xl font-semibold leading-[1.2] text-ink-deep">{pad(count)}</p>
+        <p className="text-2xl font-semibold leading-[1.2] text-ink-muted/50">/{pad(STAMPS_PER_LEVEL)}</p>
       </div>
 
       <ol className="mt-5 flex justify-between" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected, level ${member.levelId}`}>

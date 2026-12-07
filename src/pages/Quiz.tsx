@@ -24,11 +24,11 @@ export function Quiz() {
     const chair = CHAIRS[result.chair]
     const price = Math.round(chair.price * (1 - chair.discountPct / 100))
     return (
-      <div className="px-5 pb-4 pt-4">
+      <div className="px-5 pb-4 pt-6">
         <div className="relative overflow-hidden rounded-card">
-          <img src={chair.image} alt="" className="h-72 w-full object-cover" />
+          <img src={chair.image} alt={`JYSK ${chair.name} chair`} className="h-[393px] w-full object-cover" />
           {result.newStamp && (
-            <p className="glass absolute left-3 top-3 flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-ink-deep">
+            <p className="glass absolute bottom-[17px] right-5 flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-ink-deep">
               <span className="flex h-7 w-7 animate-[pop_600ms_ease-out] items-center justify-center rounded-full bg-brand text-white">
                 <GooseIcon className="h-4 w-auto" />
               </span>
@@ -63,7 +63,7 @@ export function Quiz() {
 
   const q = QUIZ[step]
   return (
-    <div className="px-5 pb-4 pt-2">
+    <div className="px-5 pb-4 pt-4">
       <div className="flex items-center justify-between">
         <Link to="/" className="-ml-3 flex min-h-11 items-center px-3 text-base text-ink-deep">Close</Link>
         <p className="text-base text-ink-muted" aria-live="polite">Question {step + 1} of {QUIZ.length}</p>
@@ -72,11 +72,10 @@ export function Quiz() {
         {QUIZ.map((_, i) => <span key={i} className={'h-px flex-1 ' + (i <= step ? 'bg-ink-deep' : 'bg-hairline')} />)}
       </div>
 
-      <img src={q.image} alt="" className="mt-5 h-44 w-full rounded-card object-cover" />
       <h1 className="mt-5 text-3xl leading-[1.2] text-ink-deep">{q.question}</h1>
-      <ul className="mt-4 divide-y divide-hairline border-y border-hairline">
+      <ul className="mt-5 space-y-[26px] border-t border-hairline">
         {q.options.map((o) => (
-          <li key={o.label}>
+          <li key={o.label} className="border-b border-hairline">
             <button
               onClick={() => answer(o.chair)}
               className="flex min-h-14 w-full items-center justify-between text-left text-base text-ink-deep transition-colors duration-150 active:bg-sand"

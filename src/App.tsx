@@ -66,7 +66,7 @@ export default function App() {
           path="*"
           element={
             <>
-              {pathname !== '/reels' && <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-4 bg-white/[0.62] px-5 pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl">
+              {pathname !== '/reels' && <header className={'absolute inset-x-0 top-0 z-20 flex items-center gap-4 px-5 ' + (pathname === '/' ? 'bg-white/[0.11]' : pathname === '/profile' ? 'bg-transparent' : 'bg-white/[0.62]') + ' pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl'}>
                 <Link
                   to="/"
                   aria-label="JYSK+ home"

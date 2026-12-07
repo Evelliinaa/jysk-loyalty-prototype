@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { BagIcon, BookmarkIcon, ChevronDownIcon, PauseIcon, PlayIcon } from '../components/Icons'
+import { BagIcon, BookmarkIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
 import { REELS, type Product, type Reel } from '../data/reels'
 import { formatKr } from '../lib/loyalty'
@@ -30,7 +30,6 @@ export function Reels() {
     setToast(label)
     setTimeout(() => setToast(null), 2200)
   }
-  const next = (i: number) => feed.current?.children[i + 1]?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' })
 
   return (
     <div className="relative h-full bg-black">
@@ -49,19 +48,14 @@ export function Reels() {
             onSave={() => toggleSaveLook(r.id)}
             onShop={() => setLook(r)}
             onProduct={setProduct}
-            onNext={i < REELS.length - 1 ? () => next(i) : undefined}
           />
         ))}
       </div>
 
-      {/* Basket count, top right */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      {/* Title, top left (actions are per look, top right) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center px-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <h1 className="text-xl font-semibold text-white drop-shadow">Inspiration</h1>
-        <p className="flex min-h-11 items-center gap-1.5 glass-dark rounded-full px-3 text-base font-semibold text-white" aria-live="polite">
-          <BagIcon className="h-5 w-5" />
-          <span>{member.basket.length}</span>
-          <span className="sr-only">items in basket</span>
-        </p>
+        <p className="sr-only" aria-live="polite">{member.basket.length} items in basket</p>
       </div>
 
       {product && (
@@ -119,10 +113,9 @@ type ItemProps = {
   onSave: () => void
   onShop: () => void
   onProduct: (p: Product) => void
-  onNext?: () => void
 }
 
-function ReelItem({ reel, index, saved, onSave, onShop, onProduct, onNext }: ItemProps) {
+function ReelItem({ reel, index, saved, onSave, onShop, onProduct }: ItemProps) {
   const video = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
   // Autoplay (muted) only when on screen, never with reduced motion; the viewer can always pause.
@@ -163,29 +156,23 @@ function ReelItem({ reel, index, saved, onSave, onShop, onProduct, onNext }: Ite
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26rem] bg-gradient-to-t from-black/75 via-black/40 to-transparent" />
 
-      {/* Actions, right side */}
-      <div className="absolute bottom-[17rem] right-3 flex flex-col items-center gap-4 text-white">
+      {/* Actions, top right (Figma "07 Reels"). Tap the video to pause; the hidden button does the same for keyboards. */}
+      <div className="absolute right-1.5 top-[max(0.5rem,env(safe-area-inset-top))] flex gap-1.5 text-white">
         <ActionButton label={saved ? 'Saved' : 'Save look'} pressed={saved} onClick={onSave}>
-          <BookmarkIcon filled={saved} />
+          <BookmarkIcon filled={saved} className="h-[17px] w-[17px]" />
         </ActionButton>
-        <ActionButton label="Shop the look" onClick={onShop}>
-          <BagIcon />
+        <ActionButton label="Shop" onClick={onShop}>
+          <BagIcon className="h-[17px] w-[17px]" />
         </ActionButton>
-        <ActionButton label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
-          {playing ? <PauseIcon /> : <PlayIcon />}
-        </ActionButton>
-        {onNext && (
-          <ActionButton label="Next look" onClick={onNext}>
-            <ChevronDownIcon />
-          </ActionButton>
-        )}
       </div>
+      <button onClick={togglePlay} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-16 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-ink-deep">
+        {playing ? 'Pause video' : 'Play video'}
+      </button>
 
       {/* Title and products */}
-      <div className="absolute inset-x-0 bottom-0 px-4 pb-24 text-white">
-        <h2 className="pr-16 font-semibold text-xl leading-[1.2] drop-shadow">{reel.title}</h2>
-        <p className="mt-1 pr-16 text-sm text-white/90">{reel.caption}</p>
-        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" aria-label="Products in this video">
+      <div className="absolute inset-x-0 bottom-0 pb-[92px] pl-4 text-white">
+        <h2 className="sr-only">{reel.title}</h2>
+        <ul className="flex gap-2 overflow-x-auto pb-1 pr-4 pt-2 [scrollbar-width:none]" aria-label="Products in this video">
           {reel.products.map((p) => (
             <li key={p.id} className="shrink-0">
               <button
@@ -206,8 +193,8 @@ function ReelItem({ reel, index, saved, onSave, onShop, onProduct, onNext }: Ite
 
 function ActionButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} aria-pressed={pressed} className="flex w-14 flex-col items-center gap-0.5 text-xs font-semibold [text-shadow:0_0_8px_rgb(0_0_0/0.9),0_1px_2px_rgb(0_0_0/0.9)]">
-      <span className="flex h-11 w-11 items-center justify-center glass-dark rounded-full transition-colors duration-150 active:bg-black/50">{children}</span>
+    <button onClick={onClick} aria-pressed={pressed} className="flex h-11 w-11 flex-col items-center gap-px text-[8px] font-semibold leading-[1.4] [text-shadow:0_0_3px_rgb(0_0_0/0.9)]">
+      <span className="flex h-[31px] w-[31px] items-center justify-center glass-dark rounded-full transition-colors duration-150 active:bg-black/50">{children}</span>
       {label}
     </button>
   )

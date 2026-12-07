@@ -9,8 +9,13 @@ const items = [
 ]
 
 export function BottomNav() {
-  // Over the full-screen video the bar turns to dark glass so labels stay readable.
-  const dark = useLocation().pathname === '/reels'
+  // Solid white bar on every tab, including over the Inspiration videos (per Figma).
+  const dark = false
+  const path = useLocation().pathname
+  // The quiz is a focused full-screen flow without the bar (per Figma).
+  if (path === '/quiz') return null
+  // Atelier is opened from Home, so Home stays highlighted there.
+  const homeChild = path === '/atelier'
   return (
     <nav aria-label="Main" className={(dark ? 'glass-dark' : 'nav-light') + ' absolute inset-x-4 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 rounded-[28px]'}>
       <ul className="grid grid-cols-4">
@@ -19,19 +24,18 @@ export function BottomNav() {
             <NavLink
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) =>
+              className={({ isActive: a }) => { const isActive = a || (homeChild && item.to === '/'); return (
                 'flex min-h-16 flex-col items-center justify-center gap-1 rounded-[28px] text-xs transition-colors duration-150 ' +
-                (dark ? (isActive ? 'font-semibold text-white' : 'text-white/85') : isActive ? 'font-semibold text-ink-deep' : 'text-ink-muted')
-              }
+                (dark ? (isActive ? 'font-semibold text-white' : 'text-white/85') : isActive ? 'font-semibold text-ink-deep' : 'text-ink-muted')) }}
             >
-              {({ isActive }) => (
+              {({ isActive: a }) => { const isActive = a || (homeChild && item.to === '/'); return (
                 <>
                   <svg viewBox="0 0 24 24" className={'h-6 w-6 ' + (isActive && !dark ? 'text-brand' : '')} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
                     <path d={item.icon} />
                   </svg>
                   {item.label}
                 </>
-              )}
+              ) }}
             </NavLink>
           </li>
         ))}

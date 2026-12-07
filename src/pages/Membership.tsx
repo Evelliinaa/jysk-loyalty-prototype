@@ -30,30 +30,28 @@ export function Membership() {
 
   return (
     <div className="relative">
-      <div className="glow pointer-events-none absolute inset-x-0 -top-24 h-[26rem]" aria-hidden="true" />
-      <div className="relative space-y-6 px-5 pb-4 pt-4">
+      <div className="relative space-y-6 px-5 pb-4 pt-6">
       <header>
-        <p className="text-base text-ink-muted">Hi {member.name}</p>
         <h1 className="text-3xl leading-[1.2] text-ink-deep">Your membership</h1>
       </header>
 
       {/* Stamp card */}
-      <section className="glass rounded-card p-5" aria-labelledby="stamps-heading">
+      <section className="rounded-card border border-white/90 bg-tint p-5 shadow-[0_10px_40px_-12px_rgb(20_20_23/0.14)]" aria-labelledby="stamps-heading">
         <div className="mb-5 flex items-baseline justify-between">
           <h2 id="stamps-heading" className="text-xs font-semibold uppercase text-ink-muted">{level.name}</h2>
           <span className="text-base text-ink-deep">{member.stamps.length} / {STAMPS_PER_LEVEL} stamps</span>
         </div>
         <StampCard stamps={member.stamps} />
-        <div className="mt-6 border-t border-ink-deep/10 pt-4">
+        <div className="mt-6 border-t border-hairline pt-4">
           <p className="text-base text-ink-deep">
             Spend <span className="font-semibold">{formatKr(toStamp)}</span> more for your next stamp
           </p>
-          <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-ink-deep/10" role="progressbar" aria-valuenow={stampPct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress to next stamp">
+          <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-ink-deep" role="progressbar" aria-valuenow={stampPct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress to next stamp">
             <div className="h-full bg-brand" style={{ width: `${stampPct}%` }} />
           </div>
           {next && (
             <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-              About {formatKr(toLevel)} in purchases fills this level and unlocks {next.name}. Quizzes, reviews and challenges can earn stamps too.
+              About {formatKr(toLevel)} in purchases fills this level and unlocks {next.name}.
             </p>
           )}
         </div>
