@@ -33,9 +33,9 @@ export function CodeStep() {
       intro={`Sent to ${pendingPhone}`}
       footer={<PrimaryButton disabled={code.length !== LENGTH} onClick={submit}>Confirm</PrimaryButton>}
     >
-      <label htmlFor="code" className="sr-only">SMS code</label>
+      <label htmlFor="code" className="block text-sm font-semibold text-ink-deep">SMS code</label>
       {/* One real input behind six visual boxes, so paste and SMS autofill work. */}
-      <div className="relative" onClick={() => input.current?.focus()}>
+      <div className="relative mt-2" onClick={() => input.current?.focus()}>
         <input
           ref={input}
           id="code"
@@ -53,7 +53,7 @@ export function CodeStep() {
               key={i}
               className={
                 'flex h-14 items-center justify-center rounded-control border bg-white text-xl font-semibold text-ink-deep ' +
-                (i === code.length ? 'border-navy ring-2 ring-navy/20' : 'border-line-strong')
+                (i === code.length ? 'border-2 border-navy' : 'border-line-control')
               }
             >
               {code[i] ?? ''}
@@ -62,7 +62,7 @@ export function CodeStep() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-control bg-sage px-3 py-2 text-xs text-ink-deep">
+      <div className="mt-4 rounded-control bg-sand px-3 py-2 text-xs text-ink-deep">
         Demo: type any 6 digits.
       </div>
 

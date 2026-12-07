@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRightIcon } from '../components/Icons'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { getLevel } from '../lib/loyalty'
+import { FREQ_LABELS } from '../data/preferences'
 import { useSession } from '../lib/session'
 
 /*
@@ -18,7 +19,7 @@ export function Profile() {
   if (!member) return null
 
   const p = member.preferences
-  const interests = p.rooms.length + p.styles.length + (p.budget ? 1 : 0)
+  const interests = p.goals.length + p.priorities.length + p.discover.length + (p.budget ? 1 : 0)
   const groups: { title: string; rows: Row[] }[] = [
     {
       title: 'My JYSK+',
@@ -31,7 +32,7 @@ export function Profile() {
       title: 'Settings',
       rows: [
         { to: '/profile/personalisation', label: 'Personalisation', value: interests ? `${interests} chosen` : 'Not set' },
-        { to: '/profile/messages', label: 'Messages', value: ['Off', 'Monthly', 'Weekly'][p.frequency] },
+        { to: '/profile/messages', label: 'Messages', value: p.frequency === 0 ? 'Off' : FREQ_LABELS[p.frequency] },
         { to: '/profile/account', label: 'Account details' },
       ],
     },

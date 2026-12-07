@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { JyskPlusLogo } from '../components/JyskPlusLogo'
-import { CheckIcon } from '../components/CheckIcon'
 
 type Props = {
   title: string
@@ -18,7 +17,6 @@ export function OnboardingLayout({ title, intro, step, totalSteps = 4, back = tr
   const navigate = useNavigate()
   return (
     <div className="relative flex h-full flex-col bg-cream">
-      <div className="glow pointer-events-none absolute inset-x-0 top-0 h-80 opacity-70" aria-hidden="true" />
       <header className="relative px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="flex h-11 items-center gap-2">
         {back ? (
@@ -46,7 +44,7 @@ export function OnboardingLayout({ title, intro, step, totalSteps = 4, back = tr
         <div className="mt-6">{children}</div>
       </main>
 
-      {footer && <div className="space-y-2 relative bg-cream px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
+      {footer && <div className="space-y-2 relative bg-cream px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{footer}</div>}
     </div>
   )
 }
@@ -72,19 +70,19 @@ export function SecondaryButton({ children, onClick }: { children: ReactNode; on
   )
 }
 
-/** Pill that toggles on/off, used for interests. */
-export function Chip({ label, selected, onToggle }: { label: string; selected: boolean; onToggle: () => void }) {
+/** Pill that toggles on/off (Figma "Chip"): selected = light JYSK blue with a blue outline. */
+export function Chip({ label, selected, onToggle, size = 'md' }: { label: string; selected: boolean; onToggle: () => void; size?: 'sm' | 'md' }) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onToggle}
       className={
-        'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150 ' +
-        (selected ? 'border-navy bg-navy text-white' : 'border-ink-deep/15 bg-white text-ink-deep')
+        'inline-flex min-h-11 items-center rounded-full border transition-colors duration-150 ' +
+        (size === 'sm' ? 'px-3 text-xs ' : 'px-4 text-sm ') +
+        (selected ? 'border-brand bg-brand-secondary text-brand' : 'border-line-control bg-white text-ink-deep')
       }
     >
-      {selected && <CheckIcon />}
       {label}
     </button>
   )
