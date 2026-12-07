@@ -65,7 +65,7 @@
 
 /* The page itself never scrolls: only <main> (and the reels feed) do. This stops phones from bouncing
    the whole page, which moved the top bar away and showed white space under the app. */
-html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html, body { height: 100%; overflow: hidden; overflow-x: clip; overscroll-behavior: none; }
 #root { position: fixed; inset: 0; height: 100dvh; overflow: hidden; }
 body { margin: 0; font-family: var(--font-sans); color: var(--color-ink-deep); background: #f4f4f2; -webkit-font-smoothing: antialiased; }
 
