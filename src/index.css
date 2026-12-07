@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. PLACEHOLDER values until the Figma design system is read;
+  every colour/font in the app comes from here, so swapping them restyles everything.
+*/
+@theme {
+  --color-brand: #143c8a;        /* JYSK blue (placeholder) */
+  --color-brand-dark: #0b2a66;
+  --color-accent: #f2c230;       /* highlight for earned stamps (placeholder) */
+  --color-surface: #ffffff;
+  --color-muted: #f3f4f6;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #5b6270;
+  --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --radius-card: 16px;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: #e5e7eb; }
