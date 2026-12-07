@@ -15,6 +15,8 @@ export function Profile() {
     ['Rooms', p.rooms.join(', ') || 'None chosen'],
     ['Style', p.styles.join(', ') || 'None chosen'],
     ['Budget', p.budget ?? 'None chosen'],
+    ['Saved looks', String(member.savedLooks.length)],
+    ['Basket', `${member.basket.length} items`],
     ['Messages', p.frequency === 0 ? 'Never' : `${FREQ[p.frequency]} · ${p.channels.join(', ') || 'no channels'}`],
   ]
   return (

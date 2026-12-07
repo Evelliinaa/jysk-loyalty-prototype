@@ -32,6 +32,8 @@ export type Member = {
   discounts: Discount[]
   quizResult: ChairId | null
   reservedMugs: string[]
+  basket: string[]
+  savedLooks: string[]
 }
 
 type Session = {
@@ -54,7 +56,7 @@ function load(): Session {
     if (!raw) return empty
     const s: Session = { ...empty, ...JSON.parse(raw) }
     // Older saved sessions lack the step 3 fields.
-    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [] }
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [] }
     return s
   } catch {
     return empty
@@ -78,6 +80,8 @@ type Ctx = Session & {
   awardOnboardingStamp: () => void
   completeQuiz: (chair: ChairId) => { newStamp: boolean }
   toggleReserveMug: (id: string) => void
+  addToBasket: (ids: string[]) => void
+  toggleSaveLook: (id: string) => void
   finishOnboarding: () => void
   logout: () => void
 }
@@ -114,6 +118,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             discounts: [{ item: CHAIRS.dining.name, percent: 15, code: 'CHAIR15-DIN' }],
             quizResult: 'dining',
             reservedMugs: [],
+            basket: [],
+            savedLooks: [],
           },
         }))
       } else {
@@ -133,6 +139,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             discounts: [],
             quizResult: null,
             reservedMugs: [],
+            basket: [],
+            savedLooks: [],
           },
         }))
       }
@@ -169,6 +177,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (!s.member) return s
         const r = s.member.reservedMugs
         return { ...s, member: { ...s.member, reservedMugs: r.includes(id) ? r.filter((x) => x !== id) : [...r, id] } }
+      }),
+    addToBasket: (ids) =>
+      setSession((s) => (s.member ? { ...s, member: { ...s.member, basket: [...s.member.basket, ...ids] } } : s)),
+    toggleSaveLook: (id) =>
+      setSession((s) => {
+        if (!s.member) return s
+        const l = s.member.savedLooks
+        return { ...s, member: { ...s.member, savedLooks: l.includes(id) ? l.filter((x) => x !== id) : [...l, id] } }
       }),
     logout: () => setSession(() => empty),
   }
