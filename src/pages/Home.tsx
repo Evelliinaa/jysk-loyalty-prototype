@@ -63,9 +63,9 @@ export function Home() {
           <img src={ATELIER.image} alt="" className="h-72 w-full object-cover" />
           <div className="glass absolute inset-x-3 bottom-3 rounded-[18px] p-4">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Members only · JYSK Atelier</p>
-            <h2 id="atelier-heading" className="mt-1 font-display text-xl text-ink-deep">{ATELIER.collection} by {ATELIER.artist}</h2>
+            <h2 id="atelier-heading" className="mt-1 font-display text-xl text-ink-deep">{ATELIER.artist} × JYSK</h2>
             <p className="mt-2 flex items-center justify-between text-sm text-ink-deep">
-              Hand-thrown Danish ceramics <Arrow />
+              Limited-edition ceramics from Aarhus <Arrow />
             </p>
           </div>
         </Link>
