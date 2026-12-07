@@ -60,14 +60,14 @@ export function Home() {
           aria-labelledby="atelier-heading"
           className="relative block overflow-hidden rounded-card transition-opacity duration-150 active:opacity-90"
         >
-          <img src={ATELIER.image} alt="" className="h-72 w-full object-cover" />
-          <div className="glass absolute inset-x-3 bottom-3 rounded-[18px] p-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">Members only · JYSK Atelier</p>
-            <h2 id="atelier-heading" className="mt-1 font-display text-xl text-ink-deep">{ATELIER.artist} × JYSK</h2>
-            <p className="mt-2 flex items-center justify-between text-sm text-ink-deep">
-              Limited-edition ceramics from Aarhus <Arrow />
-            </p>
+          <img src={ATELIER.image} alt="" className="h-80 w-full object-cover" />
+          {/* Photo stays clear; only a small frosted panel sits behind the text */}
+          <div className="absolute bottom-4 left-4 max-w-[78%] rounded-[16px] bg-white/80 px-4 py-3 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md">
+            <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-ink-muted">JYSK Atelier · Members only</p>
+            <h2 id="atelier-heading" className="mt-1 font-display text-[22px] leading-tight text-ink-deep">{ATELIER.artist}</h2>
+            <p className="mt-0.5 text-xs text-ink-deep">Limited-edition ceramics, Aarhus</p>
           </div>
+          <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-ink-deep backdrop-blur-md" aria-hidden="true">→</span>
         </Link>
       </div>
     </div>
