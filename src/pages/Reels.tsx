@@ -32,12 +32,12 @@ export function Reels() {
   }
 
   return (
-    <div className="relative h-full bg-black">
+    <div className="absolute inset-0 bg-black">
       <div
         ref={feed}
         tabIndex={0}
         aria-label="Reels, scroll or swipe for the next look"
-        className="h-full snap-y snap-mandatory overflow-y-auto overscroll-contain outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+        className="absolute inset-0 snap-y snap-mandatory overflow-y-auto overscroll-contain outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
       >
         {REELS.map((r, i) => (
           <ReelItem
@@ -140,7 +140,7 @@ function ReelItem({ reel, index, saved, onSave, onShop, onProduct }: ItemProps) 
   const togglePlay = useCallback(() => setUserPaused((p) => !p), [])
 
   return (
-    <section aria-label={`Look ${index + 1} of ${REELS.length}: ${reel.title}`} className="relative h-full snap-start snap-always overflow-hidden">
+    <section aria-label={`Look ${index + 1} of ${REELS.length}: ${reel.title}`} className="relative h-full w-full snap-start snap-always overflow-hidden">
       <video
         ref={video}
         src={reel.video}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
 import { BottomNav } from './components/BottomNav'
@@ -28,7 +28,9 @@ export default function App() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   // New page starts at the top (the scroll container is <main>, not the window).
-  useEffect(() => { mainRef.current?.scrollTo(0, 0) }, [pathname])
+  // The JYSK+ bar stays fixed at the top. Once the page scrolls under it, it turns solid so content doesn't show through.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => { mainRef.current?.scrollTo(0, 0); setScrolled(false) }, [pathname])
 
   // Logged out: welcome, phone number and SMS code only.
   if (!member) {
@@ -66,7 +68,7 @@ export default function App() {
           path="*"
           element={
             <>
-              {pathname !== '/reels' && <header className={'absolute inset-x-0 top-0 z-20 flex items-center gap-4 px-5 ' + (pathname === '/' ? 'bg-white/[0.11]' : pathname === '/profile' ? 'bg-transparent' : 'bg-white/[0.62]') + ' pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl'}>
+              {pathname !== '/reels' && <header className={'absolute inset-x-0 top-0 z-20 flex items-center gap-4 px-5 ' + (scrolled ? 'bg-white/90 shadow-[0_1px_0_rgb(20_21_24/0.06)]' : pathname === '/' ? 'bg-white/[0.11]' : pathname === '/profile' ? 'bg-transparent' : 'bg-white/[0.62]') + ' transition-colors duration-200 pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl'}>
                 <Link
                   to="/"
                   aria-label="JYSK+ home"
@@ -76,7 +78,7 @@ export default function App() {
                   <JyskPlusLogo className="h-6" />
                 </Link>
               </header>}
-              <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
+              <main ref={mainRef} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
