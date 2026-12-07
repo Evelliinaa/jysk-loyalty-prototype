@@ -2,16 +2,12 @@ import { useNavigate } from 'react-router-dom'
 import { useSession, type Channel, type Frequency } from '../lib/session'
 import { OnboardingLayout, PrimaryButton } from './OnboardingLayout'
 
+// Kept deliberately small (Hick's law): one slider, three familiar checkboxes, sensible defaults.
 const FREQ_LABELS = ['Never', 'Monthly', 'Weekly'] as const
-const FREQ_HELP = [
-  "We won't send you news. You'll still get receipts and stamp updates in the app.",
-  'One calm round-up a month: new inspiration, challenges and your stamps.',
-  'A short weekly note with new ideas and member offers.',
-]
-const CHANNELS: { id: Channel; label: string; help: string }[] = [
-  { id: 'push', label: 'App notifications', help: 'New stamps, challenges and Atelier drops' },
-  { id: 'email', label: 'Email', help: 'Inspiration and member news' },
-  { id: 'sms', label: 'SMS', help: 'Only the most important things' },
+const CHANNELS: { id: Channel; label: string }[] = [
+  { id: 'push', label: 'App' },
+  { id: 'email', label: 'Email' },
+  { id: 'sms', label: 'SMS' },
 ]
 
 export function ContactStep() {
@@ -24,59 +20,61 @@ export function ContactStep() {
   return (
     <OnboardingLayout
       step={3}
-      title="How should we keep in touch?"
-      intro="You're in control. Change this any time in your profile."
+      title="Stay in touch"
+      intro="You can change this any time."
       footer={
         <PrimaryButton onClick={() => { awardOnboardingStamp(); navigate('/onboarding/done', { replace: true }) }}>
           Finish
         </PrimaryButton>
       }
     >
-      <section aria-labelledby="freq" className="rounded-card border border-hairline bg-white p-4">
-        <h2 id="freq" className="text-base font-semibold text-ink-deep">How often</h2>
-        <input
-          type="range"
-          min={0}
-          max={2}
-          step={1}
-          value={frequency}
-          onChange={(e) => updatePreferences({ frequency: Number(e.target.value) as Frequency })}
-          aria-valuetext={FREQ_LABELS[frequency]}
-          aria-labelledby="freq"
-          className="mt-4 w-full accent-navy"
-        />
-        <div className="mt-1 flex justify-between text-xs font-semibold" aria-hidden="true">
-          {FREQ_LABELS.map((l, i) => <span key={l} className={i === frequency ? 'text-navy' : 'text-ink-muted'}>{l}</span>)}
-        </div>
-        <p className="mt-3 text-sm text-ink-muted">{FREQ_HELP[frequency]}</p>
-      </section>
+      <h2 id="freq" className="text-sm font-semibold text-ink-deep">How often?</h2>
+      <input
+        type="range"
+        min={0}
+        max={2}
+        step={1}
+        value={frequency}
+        onChange={(e) => updatePreferences({ frequency: Number(e.target.value) as Frequency })}
+        aria-valuetext={FREQ_LABELS[frequency]}
+        aria-labelledby="freq"
+        className="jysk-range mt-4 w-full"
+        style={{ ['--fill' as string]: `${frequency * 50}%` }}
+      />
+      <div className="mt-2 flex justify-between text-sm" aria-hidden="true">
+        {FREQ_LABELS.map((l, i) => (
+          <span key={l} className={i === frequency ? 'font-semibold text-navy' : 'text-ink-muted'}>{l}</span>
+        ))}
+      </div>
 
-      <section aria-labelledby="channels" className={'mt-4 rounded-card border border-hairline bg-white p-4 ' + (off ? 'opacity-50' : '')}>
-        <h2 id="channels" className="text-base font-semibold text-ink-deep">Where</h2>
-        <ul className="mt-2 divide-y divide-hairline">
-          {CHANNELS.map((c) => {
-            const on = !off && channels.includes(c.id)
-            return (
-              <li key={c.id} className="flex items-center justify-between gap-4 py-3">
-                <div>
-                  <p className="text-sm font-semibold text-ink-deep">{c.label}</p>
-                  <p className="text-xs text-ink-muted">{c.help}</p>
-                </div>
-                <button
-                  role="switch"
-                  aria-checked={on}
-                  aria-label={c.label}
-                  disabled={off}
-                  onClick={() => updatePreferences({ channels: on ? channels.filter((x) => x !== c.id) : [...channels, c.id] })}
-                  className={'relative h-7 w-12 shrink-0 rounded-full transition ' + (on ? 'bg-navy' : 'bg-line')}
+      {!off && (
+        <fieldset className="mt-10">
+          <legend className="text-sm font-semibold text-ink-deep">Where?</legend>
+          <div className="mt-3 flex gap-2">
+            {CHANNELS.map((c) => {
+              const on = channels.includes(c.id)
+              return (
+                <label
+                  key={c.id}
+                  className={
+                    'flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-control border py-3 text-sm font-semibold ' +
+                    (on ? 'border-navy bg-navy text-white' : 'border-line-strong bg-white text-ink-deep')
+                  }
                 >
-                  <span className={'absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ' + (on ? 'left-6' : 'left-1')} />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={on}
+                    onChange={() => updatePreferences({ channels: on ? channels.filter((x) => x !== c.id) : [...channels, c.id] })}
+                  />
+                  {on && <span aria-hidden="true">✓</span>}
+                  {c.label}
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+      )}
     </OnboardingLayout>
   )
 }

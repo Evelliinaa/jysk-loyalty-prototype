@@ -21,7 +21,7 @@ export function PhoneStep() {
   return (
     <OnboardingLayout
       title={mode === 'login' ? 'Welcome back' : 'Your mobile number'}
-      intro="We'll text you a 6-digit code to check it's really you. We never share your number."
+      intro="We'll text you a code."
       footer={<PrimaryButton disabled={!valid} onClick={submit}>Send code</PrimaryButton>}
     >
       <form onSubmit={(e) => { e.preventDefault(); submit() }}>
@@ -38,7 +38,6 @@ export function PhoneStep() {
             className="w-full px-3 py-3 text-lg tracking-wider outline-none"
           />
         </div>
-        <p className="mt-2 text-xs text-ink-muted">8 digits, Danish number.</p>
       </form>
     </OnboardingLayout>
   )

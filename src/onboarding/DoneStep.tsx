@@ -15,12 +15,11 @@ export function DoneStep() {
       step={4}
       back={false}
       title={`Welcome to JYSK+, ${member.name}!`}
-      intro="You've earned your first stamp for joining."
+      intro="Here's your first stamp."
       footer={<PrimaryButton onClick={() => { finishOnboarding(); navigate('/', { replace: true }) }}>Go to my home</PrimaryButton>}
     >
       <div className="rounded-card bg-navy p-5 text-white">
-        <p className="text-xs font-semibold uppercase tracking-widest text-white/80">Your member card</p>
-        <p className="mt-1 text-lg font-semibold">Stamp {count} of {STAMPS_PER_LEVEL} earned</p>
+        <p className="text-lg font-semibold">{count} of {STAMPS_PER_LEVEL} stamps</p>
         <ol className="mt-4 grid grid-cols-4 gap-3" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected`}>
           {Array.from({ length: STAMPS_PER_LEVEL }, (_, i) => (
             <li
@@ -35,10 +34,7 @@ export function DoneStep() {
           ))}
         </ol>
       </div>
-      <div className="mt-4 rounded-card bg-sage p-4">
-        <p className="text-sm font-semibold text-ink-deep">Next: earn stamp 2</p>
-        <p className="mt-1 text-sm text-ink-muted">Take the "Find your style" quiz on your home page. No purchase needed.</p>
-      </div>
+      <p className="mt-4 text-sm text-ink-muted">Next: take the style quiz for stamp 2.</p>
     </OnboardingLayout>
   )
 }
