@@ -30,7 +30,7 @@ export function CodeStep() {
   return (
     <OnboardingLayout
       title="Enter your code"
-      intro={`We sent a 6-digit code by SMS to ${pendingPhone}.`}
+      intro={`Sent to ${pendingPhone}`}
       footer={<PrimaryButton disabled={code.length !== LENGTH} onClick={submit}>Confirm</PrimaryButton>}
     >
       <label htmlFor="code" className="sr-only">SMS code</label>
@@ -63,7 +63,7 @@ export function CodeStep() {
       </div>
 
       <div className="mt-4 rounded-control bg-sage px-3 py-2 text-xs text-ink-deep">
-        Prototype: no SMS is sent. Type any 6 digits.
+        Demo: type any 6 digits.
       </div>
 
       <p className="mt-6 text-sm text-ink-muted">

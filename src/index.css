@@ -65,3 +65,24 @@ body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); backgr
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Slider in JYSK+ navy: filled part of the track shows the chosen value. */
+.jysk-range {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-navy) var(--fill, 50%), var(--color-hairline) var(--fill, 50%));
+}
+.jysk-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px; height: 28px; border-radius: 999px;
+  background: #fff; border: 2px solid var(--color-navy);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  cursor: pointer;
+}
+.jysk-range::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 999px;
+  background: #fff; border: 2px solid var(--color-navy);
+  cursor: pointer;
+}
+.jysk-range:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 6px; }
