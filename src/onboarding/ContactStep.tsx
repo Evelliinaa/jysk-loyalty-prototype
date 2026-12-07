@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useSession, type Channel, type Frequency } from '../lib/session'
 import { OnboardingLayout, PrimaryButton } from './OnboardingLayout'
+import { CheckIcon } from '../components/CheckIcon'
 
 // Kept deliberately small (Hick's law): one slider, three familiar checkboxes, sensible defaults.
 const FREQ_LABELS = ['Never', 'Monthly', 'Weekly'] as const
@@ -38,7 +39,7 @@ export function ContactStep() {
         onChange={(e) => updatePreferences({ frequency: Number(e.target.value) as Frequency })}
         aria-valuetext={FREQ_LABELS[frequency]}
         aria-labelledby="freq"
-        className="jysk-range mt-4 w-full"
+        className="jysk-range mt-2 w-full"
         style={{ ['--fill' as string]: `${frequency * 50}%` }}
       />
       <div className="mt-2 flex justify-between text-sm" aria-hidden="true">
@@ -57,7 +58,7 @@ export function ContactStep() {
                 <label
                   key={c.id}
                   className={
-                    'flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-control border py-3 text-sm font-semibold ' +
+                    'flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-control border text-sm font-semibold transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy ' +
                     (on ? 'border-navy bg-navy text-white' : 'border-line-strong bg-white text-ink-deep')
                   }
                 >
@@ -67,7 +68,7 @@ export function ContactStep() {
                     checked={on}
                     onChange={() => updatePreferences({ channels: on ? channels.filter((x) => x !== c.id) : [...channels, c.id] })}
                   />
-                  {on && <span aria-hidden="true">✓</span>}
+                  {on && <CheckIcon />}
                   {c.label}
                 </label>
               )

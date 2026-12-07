@@ -27,7 +27,7 @@ export function InterestsStep() {
           </PrimaryButton>
           <button
             onClick={() => { updatePreferences({ rooms: [], styles: [], budget: null }); navigate('/onboarding/contact') }}
-            className="w-full py-1 text-sm font-semibold text-navy underline"
+            className="min-h-11 w-full text-sm font-semibold text-navy underline"
           >
             Skip for now
           </button>
