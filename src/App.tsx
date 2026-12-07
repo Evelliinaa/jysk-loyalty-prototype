@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
 import { BottomNav } from './components/BottomNav'
 import { Membership } from './pages/Membership'
@@ -62,7 +62,14 @@ export default function App() {
           element={
             <>
               {pathname !== '/reels' && <header className="flex items-center gap-4 bg-cream px-5 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
-                <JyskPlusLogo className="h-5" />
+                <Link
+                  to="/"
+                  aria-label="JYSK+ home"
+                  onClick={() => mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="-mx-2 flex min-h-11 items-center rounded-control px-2 focus-visible:outline-2 focus-visible:outline-navy"
+                >
+                  <JyskPlusLogo className="h-5" />
+                </Link>
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-navy">Your home. More rewarding.</span>
               </header>}
               <main ref={mainRef} className={'flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto')}>
