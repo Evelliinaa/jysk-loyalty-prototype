@@ -26,3 +26,13 @@ Based on the UI/UX Pro Max guidelines (nextlevelbuilder/ui-ux-pro-max-skill, MIT
 - Test at 375 px wide. Respect reduced motion.
 
 How we check: an axe-core scan plus a 44 px tap-target scan on each screen, run with Playwright.
+
+
+## Visual style (quiet luxury, Dec 2026)
+- White background with a soft warm/cool glow behind page tops. No coloured blocks.
+- Glass surfaces (`.glass`, `.glass-dark` in src/index.css) for the member card, floating nav and overlays on photos.
+- 1px hairlines instead of filled boxes. Lists are divided rows, not stacked cards.
+- Type: Playfair Display for page titles (h1), Inter for everything else. Large light numbers for key stats.
+- Colour: near-black for primary actions, JYSK blue (#143C8A) only as a small accent (earned stamps, active nav, progress).
+- Photos: real photography only (stills from the reels videos for now). No illustrations.
+- Buttons are pills in sentence case.

@@ -20,7 +20,7 @@ export function Account() {
         className="mt-2 space-y-6"
       >
         <div>
-          <label htmlFor="acc-name" className="text-sm font-semibold text-ink-deep">First name</label>
+          <label htmlFor="acc-name" className="text-sm font-medium text-ink-deep">First name</label>
           <input
             id="acc-name"
             value={name}
@@ -43,11 +43,11 @@ export function Account() {
         <button
           type="submit"
           disabled={!changed}
-          className="min-h-12 w-full rounded-control bg-navy text-sm font-bold uppercase tracking-wide text-white transition-opacity duration-150 active:opacity-80 disabled:bg-line disabled:text-ink-muted"
+          className="min-h-12 w-full rounded-full bg-navy text-sm font-medium text-white transition-opacity duration-150 active:opacity-80 disabled:bg-line disabled:text-ink-muted"
         >
           Save
         </button>
-        <p role="status" className="text-center text-sm font-semibold text-navy">{saved ? 'Saved' : ''}</p>
+        <p role="status" className="text-center text-sm font-medium text-navy">{saved ? 'Saved' : ''}</p>
       </form>
     </SubPage>
   )

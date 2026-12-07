@@ -17,12 +17,13 @@ type Props = {
 export function OnboardingLayout({ title, intro, step, totalSteps = 4, back = true, children, footer }: Props) {
   const navigate = useNavigate()
   return (
-    <div className="flex h-full flex-col bg-cream">
-      <header className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+    <div className="relative flex h-full flex-col bg-cream">
+      <div className="glow pointer-events-none absolute inset-x-0 top-0 h-80 opacity-70" aria-hidden="true" />
+      <header className="relative px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="flex h-11 items-center gap-2">
         {back ? (
           <button onClick={() => navigate(-1)} aria-label="Back" className="-ml-3 flex h-11 w-11 items-center justify-center rounded-control text-ink-deep transition-colors active:bg-ink-deep/10">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
               <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
@@ -33,19 +34,19 @@ export function OnboardingLayout({ title, intro, step, totalSteps = 4, back = tr
       {step && (
         <div className="mt-3 flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={totalSteps} aria-valuenow={step} aria-label={`Step ${step} of ${totalSteps}`}>
           {Array.from({ length: totalSteps }, (_, i) => (
-            <span key={i} className={'h-1 flex-1 rounded-full ' + (i < step ? 'bg-navy' : 'bg-hairline')} />
+            <span key={i} className={'h-px flex-1 ' + (i < step ? 'bg-ink-deep' : 'bg-hairline')} />
           ))}
         </div>
       )}
       </header>
 
-      <main className="flex-1 overflow-y-auto px-5 pb-6 pt-6">
-        <h1 className="text-[26px] font-semibold leading-tight text-ink-deep">{title}</h1>
+      <main className="relative flex-1 overflow-y-auto px-5 pb-6 pt-6">
+        <h1 className="text-[32px] leading-tight text-ink-deep">{title}</h1>
         {intro && <p className="mt-2 text-sm text-ink-muted">{intro}</p>}
         <div className="mt-6">{children}</div>
       </main>
 
-      {footer && <div className="space-y-2 border-t border-hairline bg-cream px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
+      {footer && <div className="space-y-2 relative bg-cream px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
     </div>
   )
 }
@@ -56,7 +57,7 @@ export function PrimaryButton({ children, disabled, onClick, type = 'button' }: 
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className="min-h-12 w-full rounded-control bg-navy py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-opacity duration-150 active:opacity-80 disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-white/80"
+      className="min-h-12 w-full rounded-full bg-navy py-3.5 text-sm font-medium text-white transition-opacity duration-150 active:opacity-80 disabled:cursor-not-allowed disabled:bg-hairline disabled:text-ink-muted"
     >
       {children}
     </button>
@@ -65,7 +66,7 @@ export function PrimaryButton({ children, disabled, onClick, type = 'button' }: 
 
 export function SecondaryButton({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
   return (
-    <button onClick={onClick} className="min-h-12 w-full rounded-control border border-navy bg-white py-3.5 text-sm font-bold uppercase tracking-wide text-navy transition-colors duration-150 active:bg-navy/10">
+    <button onClick={onClick} className="min-h-12 w-full rounded-full border border-ink-deep/20 bg-white py-3.5 text-sm font-medium text-ink-deep transition-colors duration-150 active:bg-sand">
       {children}
     </button>
   )
@@ -79,8 +80,8 @@ export function Chip({ label, selected, onToggle }: { label: string; selected: b
       aria-pressed={selected}
       onClick={onToggle}
       className={
-        'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors duration-150 ' +
-        (selected ? 'border-navy bg-navy text-white' : 'border-hairline bg-white text-ink-deep')
+        'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150 ' +
+        (selected ? 'border-navy bg-navy text-white' : 'border-ink-deep/15 bg-white text-ink-deep')
       }
     >
       {selected && <CheckIcon />}

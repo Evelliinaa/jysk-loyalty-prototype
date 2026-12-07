@@ -58,7 +58,7 @@ function load(): Session {
     if (!raw) return empty
     const s: Session = { ...empty, ...JSON.parse(raw) }
     // Older saved sessions lack the step 3 fields.
-    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult ?? null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult && s.member.quizResult in CHAIRS ? s.member.quizResult : null, reservedMugs: s.member.reservedMugs ?? [], basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
     return s
   } catch {
     return empty
