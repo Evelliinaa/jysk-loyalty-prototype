@@ -3,6 +3,7 @@ import { LEVELS, STAMPS_PER_LEVEL } from '../data/membership'
 import { useSession } from '../lib/session'
 import { formatKr, getLevel, getNextLevel, krToNextLevel, krToNextStamp } from '../lib/loyalty'
 import { StampCard } from '../components/StampCard'
+import { Barcode } from '../components/Barcode'
 
 export function Membership() {
   const member = useSession().member!
@@ -105,13 +106,7 @@ export function Membership() {
           <div className="w-full rounded-card bg-surface p-6 text-center" onClick={(e) => e.stopPropagation()}>
             <p className="text-sm font-semibold text-brand">JYSK Member · {level.name}</p>
             <p className="mt-1 text-lg font-bold">{member.name}</p>
-            <div className="mx-auto mt-4 flex h-20 items-stretch justify-center gap-[2px]" aria-hidden="true">
-              {member.memberNumber.replace(/\s/g, '').split('').flatMap((d, i) => [
-                <span key={i + 'a'} className="bg-ink" style={{ width: (Number(d) % 3) + 1 }} />,
-                <span key={i + 'b'} style={{ width: ((Number(d) + 1) % 2) + 1 }} />,
-              ])}
-            </div>
-            <p className="mt-2 font-mono tracking-widest">{member.memberNumber}</p>
+            <div className="mt-4"><Barcode value={member.memberNumber} className="h-20 w-full" /></div>
             <button ref={closeRef} onClick={() => setShowCard(false)} className="mt-5 min-h-12 w-full rounded-control bg-brand py-3 text-sm font-bold uppercase tracking-wide text-white">Close</button>
           </div>
         </div>
