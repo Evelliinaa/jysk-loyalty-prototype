@@ -41,6 +41,10 @@ export type Member = {
   basket: string[]
   savedLooks: string[]
   receipts: Receipt[]
+  /** One-off stamps already given (onboarding, quiz), so they aren't given again after a level-up empties the card. */
+  onceAwarded: string[]
+  /** Set when the member just reached a new level; cleared when they dismiss the message. */
+  levelUp: 2 | 3 | null
 }
 
 type Session = {
@@ -63,7 +67,9 @@ function load(): Session {
     if (!raw) return empty
     const s: Session = { ...empty, ...JSON.parse(raw) }
     // Older saved sessions lack the step 3 fields.
-    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult && s.member.quizResult in CHAIRS ? s.member.quizResult : null, reservedMugs: s.member.reservedMugs ?? [], preferences: { ...defaultPreferences, ...s.member.preferences }, basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [] }
+    if (s.member) s.member = { ...s.member, discounts: s.member.discounts ?? [], quizResult: s.member.quizResult && s.member.quizResult in CHAIRS ? s.member.quizResult : null, reservedMugs: s.member.reservedMugs ?? [], preferences: { ...defaultPreferences, ...s.member.preferences }, basket: s.member.basket ?? [], savedLooks: s.member.savedLooks ?? [], receipts: s.member.receipts ?? [], onceAwarded: s.member.onceAwarded ?? s.member.stamps.map((st) => st.source).filter((x) => x === 'onboarding' || x === 'quiz'), levelUp: s.member.levelUp ?? null }
+    // Older sessions could hold a full card at Level 1 or 2: move them up now.
+    if (s.member && s.member.stamps.length >= STAMPS_PER_LEVEL && s.member.levelId < 3) s.member = withStamps({ ...s.member, stamps: s.member.stamps.slice(0, STAMPS_PER_LEVEL - 1) }, [s.member.stamps[STAMPS_PER_LEVEL - 1]])
     return s
   } catch {
     return empty
@@ -79,6 +85,41 @@ function memberNumberFor(phone: string) {
   return `4500 ${digits.slice(0, 4)} ${digits.slice(4)}`
 }
 
+/*
+  Level rule: 8 stamps fill a level. The 8th stamp moves the member up (max Level 3) and starts a fresh, empty card.
+  At Level 3 the card simply stays full.
+*/
+export function withStamps(m: Member, add: Stamp[]): Member {
+  let stamps = [...m.stamps]
+  let levelId = m.levelId
+  let levelUp = m.levelUp
+  for (const st of add) {
+    if (levelId === 3 && stamps.length >= STAMPS_PER_LEVEL) break
+    stamps.push(st)
+    if (stamps.length >= STAMPS_PER_LEVEL && levelId < 3) {
+      levelId = (levelId + 1) as 2 | 3
+      levelUp = levelId
+      stamps = []
+    }
+  }
+  return { ...m, stamps, levelId, levelUp }
+}
+
+/** What spending `kr` would do: purchase stamps at each level's price, carrying over into the next level. */
+export function applySpend(m: Member, kr: number): { member: Member; stampsEarned: number } {
+  let cur = m
+  let left = m.krTowardsNextStamp + kr
+  let stampsEarned = 0
+  for (;;) {
+    const price = getLevel(cur.levelId).krPerStamp
+    if (left < price || (cur.levelId === 3 && cur.stamps.length >= STAMPS_PER_LEVEL)) break
+    left -= price
+    cur = withStamps(cur, [{ source: 'purchase', label: 'Purchase in the app', date: today() }])
+    stampsEarned += 1
+  }
+  return { member: { ...cur, krTowardsNextStamp: left }, stampsEarned }
+}
+
 type Ctx = Session & {
   startVerification: (phone: string, mode: 'signup' | 'login') => void
   verifyCode: (code: string) => boolean
@@ -91,7 +132,8 @@ type Ctx = Session & {
   /** Set how many of one product are in the basket (0 removes it). */
   setBasketQty: (id: string, qty: number) => void
   /** Mock checkout: turns the basket into a receipt and counts the spend towards stamps. */
-  checkout: () => { receipt: Receipt; stampsEarned: number } | null
+  checkout: () => { receipt: Receipt; stampsEarned: number; levelUp: 2 | 3 | null } | null
+  dismissLevelUp: () => void
   toggleSaveLook: (id: string) => void
   finishOnboarding: () => void
   logout: () => void
@@ -133,6 +175,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             basket: [],
             savedLooks: [],
             receipts: MOCK_RECEIPTS,
+            onceAwarded: ['onboarding', 'quiz'],
+            levelUp: null,
           },
         }))
       } else {
@@ -155,6 +199,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             basket: [],
             savedLooks: [],
             receipts: [],
+            onceAwarded: [],
+            levelUp: null,
           },
         }))
       }
@@ -167,22 +213,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     awardOnboardingStamp: () =>
       setSession((s) => {
         if (!s.member) return s
-        const has = s.member.stamps.some((st) => st.source === 'onboarding')
-        const stamps: Stamp[] = has ? s.member.stamps : [{ source: 'onboarding', label: 'Finished onboarding', date: today() }, ...s.member.stamps]
-        return { ...s, member: { ...s.member, stamps } }
+        if (s.member.onceAwarded.includes('onboarding')) return s
+        const m = withStamps(s.member, [{ source: 'onboarding', label: 'Finished onboarding', date: today() }])
+        return { ...s, member: { ...m, onceAwarded: [...m.onceAwarded, 'onboarding'] } }
       }),
     completeQuiz: (chair) => {
       const m = session.member
-      const newStamp = !!m && !m.stamps.some((st) => st.source === 'quiz')
+      const newStamp = !!m && !m.onceAwarded.includes('quiz')
       setSession((s) => {
         if (!s.member) return s
         const c = CHAIRS[chair]
         const code = `CHAIR${c.discountPct}-${chair.slice(0, 3).toUpperCase()}`
-        const stamps: Stamp[] = s.member.stamps.some((st) => st.source === 'quiz')
-          ? s.member.stamps
-          : [...s.member.stamps, { source: 'quiz', label: 'Which chair are you? quiz', date: today() }]
-        const discounts = [...s.member.discounts.filter((d) => !d.code.startsWith('CHAIR')), { item: c.name, percent: c.discountPct, code }]
-        return { ...s, member: { ...s.member, stamps, discounts, quizResult: chair } }
+        const first = !s.member.onceAwarded.includes('quiz')
+        const m = first ? withStamps(s.member, [{ source: 'quiz', label: 'Which chair are you? quiz', date: today() }]) : s.member
+        const discounts = [...m.discounts.filter((d) => !d.code.startsWith('CHAIR')), { item: c.name, percent: c.discountPct, code }]
+        return { ...s, member: { ...m, discounts, quizResult: chair, onceAwarded: first ? [...m.onceAwarded, 'quiz'] : m.onceAwarded } }
       })
       return { newStamp }
     },
@@ -206,19 +251,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const ids = [...new Set(m.basket)].filter((id) => PRODUCTS[id])
       const items = ids.map((id) => ({ name: PRODUCTS[id].name, qty: m.basket.filter((x) => x === id).length, price: PRODUCTS[id].price }))
       const draft: Receipt = { id: `r-${Date.now().toString().slice(-4)}`, date: today(), store: 'JYSK+ app', items, stampsEarned: 0 }
-      // Every krPerStamp spent earns a stamp, up to the 8 that fill the level.
-      const level = getLevel(m.levelId)
-      let kr = m.krTowardsNextStamp + receiptTotal(draft)
-      const stamps = [...m.stamps]
-      while (kr >= level.krPerStamp && stamps.length < STAMPS_PER_LEVEL) {
-        kr -= level.krPerStamp
-        stamps.push({ source: 'purchase', label: 'Purchase in the app', date: today() })
-      }
-      const stampsEarned = stamps.length - m.stamps.length
+      // Every krPerStamp spent earns a stamp; the 8th stamp moves the member up a level.
+      const { member: after, stampsEarned } = applySpend(m, receiptTotal(draft))
       const receipt = { ...draft, stampsEarned }
-      setSession((s) => (s.member ? { ...s, member: { ...s.member, basket: [], stamps, krTowardsNextStamp: kr, receipts: [receipt, ...s.member.receipts] } } : s))
-      return { receipt, stampsEarned }
+      const levelUp = after.levelId !== m.levelId ? (after.levelId as 2 | 3) : null
+      setSession((s) => (s.member ? { ...s, member: { ...after, basket: [], receipts: [receipt, ...s.member.receipts] } } : s))
+      return { receipt, stampsEarned, levelUp }
     },
+    dismissLevelUp: () => setSession((s) => (s.member ? { ...s, member: { ...s.member, levelUp: null } } : s)),
     toggleSaveLook: (id) =>
       setSession((s) => {
         if (!s.member) return s

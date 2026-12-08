@@ -1,3 +1,4 @@
+import { LevelUpBanner } from '../components/LevelUpBanner'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRightIcon } from '../components/Icons'
@@ -47,10 +48,11 @@ export function Home() {
           <p className="text-sm text-ink-muted">A lot to look forward to.</p>
         </header>
 
+        <LevelUpBanner />
         <MemberCard member={member} />
 
         {chair && discount ? (
-          <PhotoCard to="/quiz" image={chair.image} imageClass="h-[159px]" eyebrow="Your chair match" title={chair.name} headingId="quiz-heading">
+          <PhotoCard to="/quiz" image="./img/quiz-card.jpg" imageClass="h-[159px]" eyebrow="Your chair match" title={chair.name} headingId="quiz-heading">
             <span className="font-bold">{discount.percent}% off</span> with code <span className="font-bold">{discount.code}</span>. Tap to take the quiz again.
           </PhotoCard>
         ) : (
