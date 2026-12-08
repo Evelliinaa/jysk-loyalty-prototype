@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Overlay } from './Overlay'
 
 /** Centered confirm dialog: focus starts on Cancel (the safe choice), Escape or the scrim cancels. */
 export function ConfirmDialog({ title, children, confirmLabel, danger, onConfirm, onCancel }: {
@@ -19,7 +20,8 @@ export function ConfirmDialog({ title, children, confirmLabel, danger, onConfirm
   }, [onCancel])
 
   return (
-    <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/50 p-6" onClick={onCancel}>
+    <Overlay>
+    <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 p-6" onClick={onCancel}>
       <div
         role="alertdialog"
         aria-modal="true"
@@ -43,5 +45,6 @@ export function ConfirmDialog({ title, children, confirmLabel, danger, onConfirm
         </div>
       </div>
     </div>
+    </Overlay>
   )
 }
