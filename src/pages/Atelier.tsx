@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckIcon } from '../components/CheckIcon'
-import { ChevronRightIcon, PauseIcon, PlayIcon } from '../components/Icons'
+import { ChevronRightIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
 import { BackButton } from '../components/BackButton'
 import { useNavigate } from 'react-router-dom'
@@ -29,7 +29,7 @@ export function Atelier() {
       <div className="relative">
         <HeroVideo />
         <div className="absolute left-5 top-3">
-          <BackButton label="Back to home" onClick={() => navigate('/')} className="bg-white/75 backdrop-blur-md" />
+          <BackButton label="Back to home" onClick={() => navigate('/')} className="text-white [filter:drop-shadow(0_1px_3px_rgb(0_0_0/0.6))] active:bg-transparent" />
         </div>
       </div>
 
@@ -92,11 +92,12 @@ export function Atelier() {
   )
 }
 
-/** evelian's Atelier film: muted, looping, plays inline on iPhone. Pause button for anyone who wants it still. */
+/** evelian's Atelier film: muted, looping, plays inline on iPhone. */
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const [playing, setPlaying] = useState(!reduced)
+  // No pause button (evelian's choice); with reduced motion the film stays still on its first frame.
   useEffect(() => {
     const v = ref.current
     if (!v) return
@@ -119,15 +120,6 @@ function HeroVideo() {
       />
       {/* Fade to the white page right before the title */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-white/70 to-white" aria-hidden="true" />
-      <button
-        onClick={() => setPlaying((p) => !p)}
-        aria-label={playing ? 'Pause film' : 'Play film'}
-        className="absolute bottom-20 right-3 flex h-11 w-11 items-center justify-center"
-      >
-        <span className="glass-dark flex h-8 w-8 items-center justify-center rounded-full text-white">
-          {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
-        </span>
-      </button>
     </div>
   )
 }
