@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { CloseIcon } from './Icons'
+import { Overlay } from './Overlay'
 
 /** Bottom sheet dialog: focus moves in, Escape or the scrim closes it, focus returns to the opener. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -13,13 +14,14 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   }, [onClose])
 
   return (
-    <div className="absolute inset-0 z-30 flex items-end bg-black/50" onClick={onClose}>
+    <Overlay>
+    <div className="absolute inset-0 z-50 flex items-end overscroll-contain bg-black/50" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85%] w-full overflow-y-auto rounded-t-[28px] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
+        className="max-h-[85%] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-ink-deep">{title}</h2>
@@ -30,5 +32,6 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         {children}
       </div>
     </div>
+    </Overlay>
   )
 }

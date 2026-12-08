@@ -4,6 +4,7 @@ import { useSession } from '../lib/session'
 import { formatKr, getLevel, getNextLevel, krToNextLevel, krToNextStamp } from '../lib/loyalty'
 import { StampCard } from '../components/StampCard'
 import { Barcode } from '../components/Barcode'
+import { Overlay } from '../components/Overlay'
 
 export function Membership() {
   const member = useSession().member!
@@ -106,7 +107,8 @@ export function Membership() {
       </div>
 
       {showCard && (
-        <div role="dialog" aria-modal="true" aria-label="Membership card" className="absolute inset-0 z-30 flex items-center justify-center bg-black/40 p-6 backdrop-blur-sm" onClick={() => setShowCard(false)}>
+        <Overlay>
+        <div role="dialog" aria-modal="true" aria-label="Membership card" className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 p-6 backdrop-blur-sm" onClick={() => setShowCard(false)}>
           <div className="w-full rounded-card bg-surface p-6 text-center" onClick={(e) => e.stopPropagation()}>
             <p className="text-xs font-semibold uppercase text-ink-muted">JYSK+ · {level.name}</p>
             <p className="mt-1 font-semibold text-xl text-ink-deep">{member.name}</p>
@@ -114,6 +116,7 @@ export function Membership() {
             <button ref={closeRef} onClick={() => setShowCard(false)} className="mt-5 min-h-12 w-full rounded-full bg-brand py-3 text-base font-semibold text-white">Close</button>
           </div>
         </div>
+        </Overlay>
       )}
 
       {toast && (
