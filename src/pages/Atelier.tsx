@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckIcon } from '../components/CheckIcon'
-import { ChevronRightIcon } from '../components/Icons'
+import { ChevronRightIcon, PauseIcon, PlayIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
 import { ATELIER, type AtelierProduct } from '../data/home'
 import { formatKr } from '../lib/loyalty'
@@ -22,9 +22,7 @@ export function Atelier() {
 
   return (
     <div className="pb-4">
-      <div className="mx-5 mt-4 overflow-hidden rounded-card">
-        <img src={ATELIER.image} alt="Porcelain pitcher and cups by Ninna Gøtzsche" className="h-72 w-full object-cover" />
-      </div>
+      <HeroVideo />
 
       <div className="px-5 pt-6">
         <h1 className="text-3xl leading-[1.2] text-ink-deep">{ATELIER.artist}</h1>
@@ -81,6 +79,44 @@ export function Atelier() {
           </button>
         </Sheet>
       )}
+    </div>
+  )
+}
+
+/** evelian's Atelier film: muted, looping, plays inline on iPhone. Pause button for anyone who wants it still. */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [playing, setPlaying] = useState(!reduced)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (playing) v.play().catch(() => setPlaying(false))
+    else v.pause()
+  }, [playing])
+  return (
+    <div className="relative mx-5 mt-4 overflow-hidden rounded-card bg-sand">
+      <video
+        ref={ref}
+        src="./video/atelier.mp4"
+        poster="./video/atelier.jpg"
+        muted
+        loop
+        playsInline
+        autoPlay={!reduced}
+        preload="auto"
+        aria-label="Film: Ninna Gøtzsche and her ceramics for JYSK Atelier"
+        className="h-72 w-full object-cover"
+      />
+      <button
+        onClick={() => setPlaying((p) => !p)}
+        aria-label={playing ? 'Pause film' : 'Play film'}
+        className="absolute bottom-1 right-1 flex h-11 w-11 items-center justify-center"
+      >
+        <span className="glass-dark flex h-8 w-8 items-center justify-center rounded-full text-white">
+          {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
+        </span>
+      </button>
     </div>
   )
 }
