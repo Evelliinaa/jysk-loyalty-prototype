@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { CheckIcon } from '../components/CheckIcon'
 import { ChevronRightIcon, PauseIcon, PlayIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
+import { BackButton } from '../components/BackButton'
+import { useNavigate } from 'react-router-dom'
 import { ATELIER, type AtelierProduct } from '../data/home'
 import { formatKr } from '../lib/loyalty'
 import { useSession } from '../lib/session'
@@ -17,11 +19,15 @@ function ProductImage({ p, className }: { p: AtelierProduct; className: string }
 export function Atelier() {
   const { member, toggleReserveMug } = useSession()
   const [open, setOpen] = useState<AtelierProduct | null>(null)
+  const navigate = useNavigate()
   if (!member) return null
   const isReserved = (id: string) => member.reservedMugs.includes(id)
 
   return (
     <div className="pb-4">
+      <div className="px-5 pt-1">
+        <BackButton label="Back to home" onClick={() => navigate('/')} />
+      </div>
       <HeroVideo />
 
       <div className="px-5 pt-6">
@@ -95,7 +101,7 @@ function HeroVideo() {
     else v.pause()
   }, [playing])
   return (
-    <div className="relative mx-5 mt-4 overflow-hidden rounded-card bg-sand">
+    <div className="relative mx-5 mt-1 overflow-hidden rounded-card bg-sand">
       <video
         ref={ref}
         src="./video/atelier.mp4"
