@@ -78,7 +78,9 @@ export default function App() {
                   <JyskPlusLogo className="h-6" />
                 </Link>
               </header>}
-              <main ref={mainRef} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
+              <main ref={mainRef} onScroll={(e) => { const el = e.currentTarget; if (el.scrollLeft) el.scrollLeft = 0; setScrolled(el.scrollTop > 8) }} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
+                {/* Nothing inside may widen the page: content is clipped sideways, so it can only scroll up and down. */}
+                <div className="overflow-x-clip">
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
@@ -93,6 +95,7 @@ export default function App() {
                   <Route path="/profile/account" element={<Account />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
+                </div>
               </main>
               <BottomNav />
             </>
