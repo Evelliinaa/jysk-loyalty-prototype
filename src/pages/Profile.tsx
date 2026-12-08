@@ -25,6 +25,7 @@ export function Profile() {
       title: 'My JYSK+',
       rows: [
         { to: '/profile/looks', label: 'Saved looks', value: String(member.savedLooks.length) },
+        { to: '/profile/reserved', label: 'Reserved pieces', value: String(member.reservedMugs.length) },
         { to: '/profile/receipts', label: 'Receipts', value: String(member.receipts.length) },
       ],
     },

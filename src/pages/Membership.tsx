@@ -1,3 +1,4 @@
+import { LevelUpBanner } from '../components/LevelUpBanner'
 import { useEffect, useRef, useState } from 'react'
 import { LEVELS, STAMPS_PER_LEVEL } from '../data/membership'
 import { useSession } from '../lib/session'
@@ -35,6 +36,7 @@ export function Membership() {
       <header>
         <h1 className="text-3xl leading-[1.2] text-ink-deep">Your membership</h1>
       </header>
+      <LevelUpBanner />
 
       {/* Stamp card */}
       <section className="rounded-card border border-white/90 bg-tint p-5 shadow-[0_10px_40px_-12px_rgb(20_20_23/0.14)]" aria-labelledby="stamps-heading">

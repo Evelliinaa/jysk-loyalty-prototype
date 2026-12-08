@@ -4,7 +4,7 @@ import { CloseIcon, MinusIcon, PlusIcon } from '../components/Icons'
 import { PRODUCTS } from '../data/reels'
 import { receiptTotal, type Receipt } from '../data/receipts'
 import { formatKr, getLevel, krToNextStamp } from '../lib/loyalty'
-import { useSession } from '../lib/session'
+import { applySpend, useSession } from '../lib/session'
 
 /*
   Basket: everything added from Inspiration. Change amounts, remove items and check out (mock: no payment).
@@ -12,7 +12,7 @@ import { useSession } from '../lib/session'
 */
 export function Basket() {
   const { member, setBasketQty, checkout } = useSession()
-  const [done, setDone] = useState<{ receipt: Receipt; stampsEarned: number } | null>(null)
+  const [done, setDone] = useState<{ receipt: Receipt; stampsEarned: number; levelUp: 2 | 3 | null } | null>(null)
   if (!member) return null
 
   if (done) {
@@ -26,6 +26,9 @@ export function Basket() {
             ? `You earned ${done.stampsEarned} ${done.stampsEarned === 1 ? 'stamp' : 'stamps'}.`
             : `You're ${formatKr(krToNextStamp(getLevel(member.levelId), member.krTowardsNextStamp))} from your next stamp.`}
         </p>
+        {done.levelUp && (
+          <p className="mt-4 rounded-card bg-brand-secondary px-4 py-3 text-base font-semibold text-brand">You reached Level {done.levelUp}! Your stamp card starts fresh at the new level.</p>
+        )}
         <p className="mt-1 text-xs text-ink-muted">Prototype: no payment was taken.</p>
         <div className="mt-8 space-y-2">
           <Link to="/membership" className="flex min-h-12 w-full items-center justify-center rounded-full bg-brand py-3 text-base font-semibold text-white">See my stamps</Link>
@@ -39,7 +42,8 @@ export function Basket() {
   const qty = (id: string) => member.basket.filter((x) => x === id).length
   const total = ids.reduce((s, id) => s + PRODUCTS[id].price * qty(id), 0)
   const level = getLevel(member.levelId)
-  const stampsFromOrder = Math.min(Math.floor((member.krTowardsNextStamp + total) / level.krPerStamp), Math.max(0, 8 - member.stamps.length))
+  const preview = applySpend(member, total)
+  const stampsFromOrder = preview.stampsEarned
 
   return (
     <div className="px-5 pb-4 pt-6">
@@ -86,7 +90,7 @@ export function Basket() {
           </div>
           <p className="mt-1 text-xs text-ink-muted">
             {stampsFromOrder > 0
-              ? `This order earns you ${stampsFromOrder} ${stampsFromOrder === 1 ? 'stamp' : 'stamps'}.`
+              ? `This order earns you ${stampsFromOrder} ${stampsFromOrder === 1 ? 'stamp' : 'stamps'}${preview.member.levelId !== member.levelId ? ` and moves you up to Level ${preview.member.levelId}` : ''}.`
               : `Spend ${formatKr(level.krPerStamp - member.krTowardsNextStamp - total)} more for your next stamp.`}
           </p>
           <button
