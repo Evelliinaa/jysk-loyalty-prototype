@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { BackButton } from '../components/BackButton'
 import { GooseIcon } from '../components/GooseIcon'
 import { CHAIRS, QUIZ, resultFor, type ChairId } from '../data/home'
 import { formatKr } from '../lib/loyalty'
@@ -65,7 +66,11 @@ export function Quiz() {
   return (
     <div className="px-5 pb-4 pt-4">
       <div className="flex items-center justify-between">
-        <Link to="/" className="-ml-3 flex min-h-11 items-center px-3 text-base text-ink-deep">Close</Link>
+        {/* Back: previous question, or out of the quiz from the first one */}
+        <BackButton
+          label={step === 0 ? 'Back to home' : 'Previous question'}
+          onClick={() => (step === 0 ? navigate('/') : setAnswers((a) => a.slice(0, -1)))}
+        />
         <p className="text-base text-ink-muted" aria-live="polite">Question {step + 1} of {QUIZ.length}</p>
       </div>
       <div className="mt-1 flex gap-1.5" aria-hidden="true">
@@ -73,15 +78,15 @@ export function Quiz() {
       </div>
 
       <h1 className="mt-5 text-3xl leading-[1.2] text-ink-deep">{q.question}</h1>
-      <ul className="mt-5 space-y-[26px] border-t border-hairline">
+      {/* Same option buttons as Personalisation: outlined pills, light blue when pressed, even 12px gaps */}
+      <ul className="mt-6 space-y-3">
         {q.options.map((o) => (
-          <li key={o.label} className="border-b border-hairline">
+          <li key={o.label}>
             <button
               onClick={() => answer(o.chair)}
-              className="flex min-h-14 w-full items-center justify-between text-left text-base text-ink-deep transition-colors duration-150 active:bg-sand"
+              className="flex min-h-12 w-full items-center rounded-full border border-line-control bg-white px-5 text-left text-sm text-ink-deep transition-colors duration-150 active:border-brand active:bg-brand-secondary active:text-brand"
             >
               {o.label}
-              <span aria-hidden="true" className="text-ink-muted">→</span>
             </button>
           </li>
         ))}
