@@ -25,10 +25,10 @@ export function Atelier() {
 
   return (
     <div className="pb-4">
-      {/* Full-bleed film from the very top, behind the JYSK+ bar; the back arrow floats on it */}
-      <div className="relative -mt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)]">
+      {/* Full-width film right under the JYSK+ bar; the back arrow floats on its top left */}
+      <div className="relative">
         <HeroVideo />
-        <div className="absolute left-5 top-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)]">
+        <div className="absolute left-5 top-3">
           <BackButton label="Back to home" onClick={() => navigate('/')} className="bg-white/75 backdrop-blur-md" />
         </div>
       </div>
@@ -115,7 +115,7 @@ function HeroVideo() {
         autoPlay={!reduced}
         preload="auto"
         aria-label="Film: Ninna Gøtzsche and her ceramics for JYSK Atelier"
-        className="h-[460px] w-full object-cover"
+        className="h-[420px] w-full object-cover"
       />
       {/* Fade to the white page right before the title */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-white/70 to-white" aria-hidden="true" />

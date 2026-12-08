@@ -70,7 +70,7 @@ export default function App() {
           path="*"
           element={
             <>
-              {pathname !== '/reels' && <header className={'absolute inset-x-0 top-0 z-20 flex items-center gap-4 px-5 ' + (scrolled ? 'bg-white/90 shadow-[0_1px_0_rgb(20_21_24/0.06)]' : pathname === '/' ? 'bg-white/[0.11]' : pathname === '/profile' || pathname === '/atelier' ? 'bg-transparent' : 'bg-white/[0.62]') + ' transition-colors duration-200 pt-[max(0.25rem,env(safe-area-inset-top))] ' + (pathname === '/atelier' && !scrolled ? '' : 'backdrop-blur-xl')}>
+              {pathname !== '/reels' && <header className={'absolute inset-x-0 top-0 z-20 flex items-center gap-4 px-5 ' + (scrolled ? 'bg-white/90 shadow-[0_1px_0_rgb(20_21_24/0.06)]' : pathname === '/' ? 'bg-white/[0.11]' : pathname === '/profile' ? 'bg-transparent' : 'bg-white/[0.62]') + ' transition-colors duration-200 pt-[max(0.25rem,env(safe-area-inset-top))] backdrop-blur-xl'}>
                 <Link
                   to="/"
                   aria-label="JYSK+ home"
@@ -82,7 +82,7 @@ export default function App() {
                 <Link
                   to="/basket"
                   aria-label={`Basket, ${member.basket.length} ${member.basket.length === 1 ? 'item' : 'items'}`}
-                  className={'relative -mr-2 ml-auto flex h-11 w-11 items-center justify-center rounded-full text-ink-deep active:bg-ink-deep/5 ' + (pathname === '/atelier' && !scrolled ? 'bg-white/75 backdrop-blur-md' : '')}
+                  className="relative -mr-2 ml-auto flex h-11 w-11 items-center justify-center rounded-full text-ink-deep active:bg-ink-deep/5"
                 >
                   <BagIcon className="h-6 w-6" />
                   {member.basket.length > 0 && (
