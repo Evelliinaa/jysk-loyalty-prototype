@@ -110,7 +110,7 @@ export function Reels() {
             <p className="text-base text-ink-deep">{items.length === look.products.length ? 'Whole look' : `${items.length} of ${look.products.length} items`}</p>
             <p className="text-xl font-semibold text-ink-deep">{formatKr(items.reduce((s, x) => s + x.price, 0))}</p>
           </div>
-          <p className="text-xs text-ink-muted">Placeholder products and prices. Every 300 kr. at Basic counts towards a stamp.</p>
+          <p className="text-xs text-ink-muted">Placeholder products and prices. Every 300 kr. at Level 1 counts towards a stamp.</p>
           <button
             disabled={items.length === 0}
             onClick={() => add(items.map((x) => x.id), `${items.length} ${items.length === 1 ? 'item' : 'items'} added to basket`)}

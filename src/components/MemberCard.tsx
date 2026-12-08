@@ -1,5 +1,3 @@
-import { LevelBadge } from './LevelBadge'
-import { getLevel } from '../lib/loyalty'
 import { STAMPS_PER_LEVEL } from '../data/membership'
 import type { Member } from '../lib/session'
 import { Barcode } from './Barcode'
@@ -14,7 +12,7 @@ export function MemberCard({ member }: { member: Member }) {
     <section aria-labelledby="card-heading" className="glass rounded-card p-5">
       <div className="flex items-center justify-between">
         <h2 id="card-heading" className="text-xs font-semibold uppercase text-ink-muted">Member card</h2>
-        <LevelBadge id={member.levelId} />
+        <p className="text-xs text-ink-muted">Level {member.levelId}</p>
       </div>
 
       <div className="mt-5 flex items-end gap-2" aria-hidden="true">
@@ -22,7 +20,7 @@ export function MemberCard({ member }: { member: Member }) {
         <p className="text-2xl font-semibold leading-[1.2] text-ink-muted/50">/{pad(STAMPS_PER_LEVEL)}</p>
       </div>
 
-      <ol className="mt-5 flex justify-between" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected, ${getLevel(member.levelId).name} level`}>
+      <ol className="mt-5 flex justify-between" aria-label={`${count} of ${STAMPS_PER_LEVEL} stamps collected, level ${member.levelId}`}>
         {Array.from({ length: STAMPS_PER_LEVEL }, (_, i) => (
           <li
             key={i}

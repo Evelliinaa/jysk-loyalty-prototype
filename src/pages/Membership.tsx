@@ -1,4 +1,3 @@
-import { LevelBadge } from '../components/LevelBadge'
 import { CheckIcon } from '../components/CheckIcon'
 import { LevelUpBanner } from '../components/LevelUpBanner'
 import { useEffect, useRef, useState } from 'react'
@@ -43,7 +42,7 @@ export function Membership() {
       {/* Stamp card */}
       <section className="rounded-card border border-white/90 bg-tint p-5 shadow-[0_10px_40px_-12px_rgb(20_20_23/0.14)]" aria-labelledby="stamps-heading">
         <div className="mb-5 flex items-baseline justify-between">
-          <h2 id="stamps-heading"><LevelBadge id={level.id} className="text-xs font-semibold uppercase text-ink-muted" /></h2>
+          <h2 id="stamps-heading" className="text-xs font-semibold uppercase text-ink-muted">{level.name}</h2>
           <span className="text-base text-ink-deep">{member.stamps.length} / {STAMPS_PER_LEVEL} stamps</span>
         </div>
         <StampCard stamps={member.stamps} />
@@ -99,11 +98,11 @@ export function Membership() {
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="flex items-center gap-2 text-lg font-semibold text-ink-deep">
                     <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: l.color }} aria-hidden="true" />
-                    {l.name}
+                    {l.tier}
                   </h3>
                   {current && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand">You are here</span>}
                 </div>
-                <p className="mt-1 text-sm text-ink-muted">{formatKr(l.krPerStamp)} per stamp</p>
+                <p className="mt-1 text-sm text-ink-muted">{l.name} · {formatKr(l.krPerStamp)} per stamp</p>
                 <ul className="mt-3 space-y-2">
                   {l.benefits.map((b) => (
                     <li key={b} className="flex items-start gap-2 text-sm text-ink-deep">

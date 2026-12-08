@@ -5,7 +5,9 @@ export type Level = {
   id: 1 | 2 | 3
   name: string
   krPerStamp: number
-  /** Colour indicator: Basic = silver, Plus = JYSK blue, Gold = gold. */
+  /** JYSK tier name, shown only in the Levels and benefits list. */
+  tier: string
+  /** Colour indicator for that list: Basic = silver, Plus = JYSK blue, Gold = gold. */
   color: string
   benefits: string[]
 }
@@ -13,21 +15,24 @@ export type Level = {
 export const LEVELS: Level[] = [
   {
     id: 1,
-    name: 'Basic',
+    name: 'Level 1',
+    tier: 'Basic',
     color: '#A7ADB4',
     krPerStamp: 300,
     benefits: ['Member prices on selected products', 'Birthday surprise', 'Monthly styling challenges'],
   },
   {
     id: 2,
-    name: 'Plus',
+    name: 'Level 2',
+    tier: 'Plus',
     color: '#143C8A',
     krPerStamp: 600,
     benefits: ['Everything in Basic', 'Free click & collect', 'Early access to JYSK Atelier drops'],
   },
   {
     id: 3,
-    name: 'Gold',
+    name: 'Level 3',
+    tier: 'Gold',
     color: '#B8923A',
     krPerStamp: 1000,
     benefits: ['Everything in Plus', 'Free delivery', 'Member-exclusive JYSK Atelier pieces'],
