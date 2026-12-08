@@ -25,12 +25,15 @@ export function Atelier() {
 
   return (
     <div className="pb-4">
-      <div className="px-5 pt-1">
-        <BackButton label="Back to home" onClick={() => navigate('/')} />
+      {/* Full-bleed film from the very top, behind the JYSK+ bar; the back arrow floats on it */}
+      <div className="relative -mt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)]">
+        <HeroVideo />
+        <div className="absolute left-5 top-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)]">
+          <BackButton label="Back to home" onClick={() => navigate('/')} className="bg-white/75 backdrop-blur-md" />
+        </div>
       </div>
-      <HeroVideo />
 
-      <div className="px-5 pt-6">
+      <div className="relative -mt-6 px-5">
         <h1 className="text-3xl leading-[1.2] text-ink-deep">{ATELIER.artist}</h1>
         <p className="mt-2 text-base leading-normal text-ink-deep">{ATELIER.tagline}</p>
       </div>
@@ -101,7 +104,7 @@ function HeroVideo() {
     else v.pause()
   }, [playing])
   return (
-    <div className="relative mx-5 mt-1 overflow-hidden rounded-card bg-sand">
+    <div className="relative overflow-hidden bg-sand">
       <video
         ref={ref}
         src="./video/atelier.mp4"
@@ -112,12 +115,14 @@ function HeroVideo() {
         autoPlay={!reduced}
         preload="auto"
         aria-label="Film: Ninna Gøtzsche and her ceramics for JYSK Atelier"
-        className="h-72 w-full object-cover"
+        className="h-[460px] w-full object-cover"
       />
+      {/* Fade to the white page right before the title */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-white/70 to-white" aria-hidden="true" />
       <button
         onClick={() => setPlaying((p) => !p)}
         aria-label={playing ? 'Pause film' : 'Play film'}
-        className="absolute bottom-1 right-1 flex h-11 w-11 items-center justify-center"
+        className="absolute bottom-20 right-3 flex h-11 w-11 items-center justify-center"
       >
         <span className="glass-dark flex h-8 w-8 items-center justify-center rounded-full text-white">
           {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
