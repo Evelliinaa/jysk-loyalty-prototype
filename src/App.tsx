@@ -14,6 +14,8 @@ import { Home } from './pages/Home'
 import { Quiz } from './pages/Quiz'
 import { Atelier } from './pages/Atelier'
 import { Reels } from './pages/Reels'
+import { Basket } from './pages/Basket'
+import { BagIcon } from './components/Icons'
 import { useSession } from './lib/session'
 import { Welcome } from './onboarding/Welcome'
 import { PhoneStep } from './onboarding/PhoneStep'
@@ -77,6 +79,16 @@ export default function App() {
                 >
                   <JyskPlusLogo className="h-6" />
                 </Link>
+                <Link
+                  to="/basket"
+                  aria-label={`Basket, ${member.basket.length} ${member.basket.length === 1 ? 'item' : 'items'}`}
+                  className="relative -mr-2 ml-auto flex h-11 w-11 items-center justify-center rounded-full text-ink-deep active:bg-ink-deep/5"
+                >
+                  <BagIcon className="h-6 w-6" />
+                  {member.basket.length > 0 && (
+                    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold leading-none text-white" aria-hidden="true">{member.basket.length}</span>
+                  )}
+                </Link>
               </header>}
               <main ref={mainRef} onScroll={(e) => { const el = e.currentTarget; if (el.scrollLeft) el.scrollLeft = 0; setScrolled(el.scrollTop > 8) }} className={'relative min-h-0 flex-1 bg-cream ' + (pathname === '/reels' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain pt-[calc(max(0.25rem,env(safe-area-inset-top))+2.75rem)] pb-28')}>
                 {/* Nothing inside may widen the page: content is clipped sideways, so it can only scroll up and down. */}
@@ -85,6 +97,7 @@ export default function App() {
                   <Route path="/" element={<Home />} />
                   <Route path="/quiz" element={<Quiz />} />
                   <Route path="/atelier" element={<Atelier />} />
+                  <Route path="/basket" element={<Basket />} />
                   <Route path="/reels" element={<Reels />} />
                   <Route path="/membership" element={<Membership />} />
                   <Route path="/profile" element={<Profile />} />
