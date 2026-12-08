@@ -26,3 +26,9 @@ export const ChevronRightIcon = ({ className = 'h-5 w-5' }: P) => (
 export const ChevronLeftIcon = ({ className = 'h-6 w-6' }: P) => (
   <svg {...base} className={className}><path d="M15 6l-6 6 6 6" /></svg>
 )
+export const MinusIcon = ({ className = 'h-5 w-5' }: P) => (
+  <svg {...base} className={className}><path d="M5 12h14" /></svg>
+)
+export const PlusIcon = ({ className = 'h-5 w-5' }: P) => (
+  <svg {...base} className={className}><path d="M12 5v14M5 12h14" /></svg>
+)

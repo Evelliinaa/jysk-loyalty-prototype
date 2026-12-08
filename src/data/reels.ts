@@ -61,4 +61,5 @@ export const REELS: Reel[] = [
   },
 ]
 
+/** Every product that appears in a reel, by id (the basket stores ids). */
 export const PRODUCTS: Record<string, Product> = Object.fromEntries(REELS.flatMap((r) => r.products).map((x) => [x.id, x]))

@@ -1,7 +1,10 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { MOCK_MEMBER, type Stamp } from '../data/membership'
 import { CHAIRS, type ChairId } from '../data/home'
-import { MOCK_RECEIPTS, type Receipt } from '../data/receipts'
+import { MOCK_RECEIPTS, receiptTotal, type Receipt } from '../data/receipts'
+import { PRODUCTS } from '../data/reels'
+import { STAMPS_PER_LEVEL } from '../data/membership'
+import { getLevel } from './loyalty'
 
 /*
   Prototype login session, kept in the browser (localStorage) so the member stays logged in.
@@ -85,6 +88,10 @@ type Ctx = Session & {
   completeQuiz: (chair: ChairId) => { newStamp: boolean }
   toggleReserveMug: (id: string) => void
   addToBasket: (ids: string[]) => void
+  /** Set how many of one product are in the basket (0 removes it). */
+  setBasketQty: (id: string, qty: number) => void
+  /** Mock checkout: turns the basket into a receipt and counts the spend towards stamps. */
+  checkout: () => { receipt: Receipt; stampsEarned: number } | null
   toggleSaveLook: (id: string) => void
   finishOnboarding: () => void
   logout: () => void
@@ -187,6 +194,31 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       }),
     addToBasket: (ids) =>
       setSession((s) => (s.member ? { ...s, member: { ...s.member, basket: [...s.member.basket, ...ids] } } : s)),
+    setBasketQty: (id, qty) =>
+      setSession((s) => {
+        if (!s.member) return s
+        const rest = s.member.basket.filter((x) => x !== id)
+        return { ...s, member: { ...s.member, basket: [...rest, ...Array(Math.max(0, qty)).fill(id)] } }
+      }),
+    checkout: () => {
+      const m = session.member
+      if (!m || m.basket.length === 0) return null
+      const ids = [...new Set(m.basket)].filter((id) => PRODUCTS[id])
+      const items = ids.map((id) => ({ name: PRODUCTS[id].name, qty: m.basket.filter((x) => x === id).length, price: PRODUCTS[id].price }))
+      const draft: Receipt = { id: `r-${Date.now().toString().slice(-4)}`, date: today(), store: 'JYSK+ app', items, stampsEarned: 0 }
+      // Every krPerStamp spent earns a stamp, up to the 8 that fill the level.
+      const level = getLevel(m.levelId)
+      let kr = m.krTowardsNextStamp + receiptTotal(draft)
+      const stamps = [...m.stamps]
+      while (kr >= level.krPerStamp && stamps.length < STAMPS_PER_LEVEL) {
+        kr -= level.krPerStamp
+        stamps.push({ source: 'purchase', label: 'Purchase in the app', date: today() })
+      }
+      const stampsEarned = stamps.length - m.stamps.length
+      const receipt = { ...draft, stampsEarned }
+      setSession((s) => (s.member ? { ...s, member: { ...s.member, basket: [], stamps, krTowardsNextStamp: kr, receipts: [receipt, ...s.member.receipts] } } : s))
+      return { receipt, stampsEarned }
+    },
     toggleSaveLook: (id) =>
       setSession((s) => {
         if (!s.member) return s

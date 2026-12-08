@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { BagIcon, BookmarkIcon } from '../components/Icons'
+import { Link, useSearchParams } from 'react-router-dom'
+import { BagIcon, BookmarkIcon, CloseIcon, ChevronRightIcon } from '../components/Icons'
 import { Sheet } from '../components/Sheet'
 import { REELS, type Product, type Reel } from '../data/reels'
 import { formatKr } from '../lib/loyalty'
@@ -13,6 +13,10 @@ export function Reels() {
   const feed = useRef<HTMLDivElement>(null)
   const [product, setProduct] = useState<Product | null>(null)
   const [look, setLook] = useState<Reel | null>(null)
+  // Items the member took out of the look before adding it ("Shop all" adds the rest).
+  const [removed, setRemoved] = useState<string[]>([])
+  // A product opened from the look returns to the look when closed.
+  const [fromLook, setFromLook] = useState<Reel | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   // Opened from Profile > Saved looks: jump straight to that look.
   const [params] = useSearchParams()
@@ -23,12 +27,19 @@ export function Reels() {
   }, [startAt])
   if (!member) return null
 
+  const openLook = (r: Reel) => { setRemoved([]); setLook(r) }
+  const openProductFromLook = (x: Product) => { setFromLook(look); setLook(null); setProduct(x) }
+  const closeProduct = () => {
+    setProduct(null)
+    if (fromLook) { setLook(fromLook); setFromLook(null) }
+  }
   const add = (ids: string[], label: string) => {
     addToBasket(ids)
     setProduct(null)
     setLook(null)
+    setFromLook(null)
     setToast(label)
-    setTimeout(() => setToast(null), 2200)
+    setTimeout(() => setToast(null), 4000)
   }
 
   return (
@@ -46,7 +57,7 @@ export function Reels() {
             index={i}
             saved={member.savedLooks.includes(r.id)}
             onSave={() => toggleSaveLook(r.id)}
-            onShop={() => setLook(r)}
+            onShop={() => openLook(r)}
             onProduct={setProduct}
           />
         ))}
@@ -59,7 +70,7 @@ export function Reels() {
       </div>
 
       {product && (
-        <Sheet title={product.name} onClose={() => setProduct(null)}>
+        <Sheet title={product.name} onClose={closeProduct}>
           <img src={product.image} alt="" className="mt-2 aspect-square w-full rounded-card object-cover" />
           <p className="mt-3 text-xl font-semibold text-ink-deep">{formatKr(product.price)}</p>
           <p className="text-xs text-ink-muted">Placeholder product and price</p>
@@ -72,34 +83,49 @@ export function Reels() {
         </Sheet>
       )}
 
-      {look && (
-        <Sheet title={`Shop the look: ${look.title}`} onClose={() => setLook(null)}>
+      {look && (() => {
+        const items = look.products.filter((x) => !removed.includes(x.id))
+        return (
+        <Sheet title="Shop the look" onClose={() => setLook(null)}>
+          <p className="text-sm text-ink-muted">{look.title}. Tap an item to see it, or remove what you don't need.</p>
           <ul className="mt-2 divide-y divide-hairline">
-            {look.products.map((x) => (
-              <li key={x.id} className="flex items-center gap-3 py-3">
-                <img src={x.image} alt="" className="h-14 w-14 shrink-0 rounded-control object-cover" />
-                <p className="flex-1 text-base font-semibold text-ink-deep">{x.name}</p>
-                <p className="text-base text-ink-deep">{formatKr(x.price)}</p>
+            {items.map((x) => (
+              <li key={x.id} className="flex items-center gap-1">
+                <button onClick={() => openProductFromLook(x)} className="flex min-h-[72px] flex-1 items-center gap-3 py-2 text-left active:opacity-80">
+                  <img src={x.image} alt="" className="h-14 w-14 shrink-0 rounded-control object-cover" />
+                  <span className="flex-1 text-sm text-ink-deep">{x.name}</span>
+                  <span className="text-sm font-semibold text-ink-deep">{formatKr(x.price)}</span>
+                  <ChevronRightIcon className="h-4 w-4 text-ink-muted" />
+                </button>
+                <button onClick={() => setRemoved((r) => [...r, x.id])} aria-label={`Remove ${x.name} from the look`} className="-mr-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-muted active:bg-ink-deep/5">
+                  <CloseIcon className="h-5 w-5" />
+                </button>
               </li>
             ))}
           </ul>
+          {removed.length > 0 && (
+            <button onClick={() => setRemoved([])} className="min-h-11 text-sm font-semibold text-brand">Show all {look.products.length} items again</button>
+          )}
           <div className="mt-2 flex items-baseline justify-between border-t border-hairline pt-3">
-            <p className="text-base text-ink-deep">Whole look</p>
-            <p className="text-xl font-semibold text-ink-deep">{formatKr(look.products.reduce((s, x) => s + x.price, 0))}</p>
+            <p className="text-base text-ink-deep">{items.length === look.products.length ? 'Whole look' : `${items.length} of ${look.products.length} items`}</p>
+            <p className="text-xl font-semibold text-ink-deep">{formatKr(items.reduce((s, x) => s + x.price, 0))}</p>
           </div>
           <p className="text-xs text-ink-muted">Placeholder products and prices. Every 300 kr. at Level 1 counts towards a stamp.</p>
           <button
-            onClick={() => add(look.products.map((x) => x.id), `${look.products.length} items added to basket`)}
-            className="mt-4 min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80"
+            disabled={items.length === 0}
+            onClick={() => add(items.map((x) => x.id), `${items.length} ${items.length === 1 ? 'item' : 'items'} added to basket`)}
+            className="mt-4 min-h-12 w-full rounded-full bg-brand text-base font-semibold text-white transition-opacity duration-150 active:opacity-80 disabled:opacity-40"
           >
-            Add all to basket
+            {items.length === look.products.length ? 'Add whole look to basket' : `Add ${items.length} ${items.length === 1 ? 'item' : 'items'} to basket`}
           </button>
         </Sheet>
-      )}
+        )
+      })()}
 
       {toast && (
-        <div role="status" className="absolute inset-x-6 top-16 z-40 rounded-control bg-ink-deep px-4 py-3 text-center text-base font-semibold text-white">
-          {toast}
+        <div role="status" className="absolute inset-x-4 top-16 z-40 flex items-center gap-3 rounded-control bg-ink-deep py-2 pl-4 pr-2 text-sm font-semibold text-white">
+          <span className="flex-1">{toast}</span>
+          <Link to="/basket" className="flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-semibold text-ink-deep">View basket</Link>
         </div>
       )}
     </div>
@@ -161,7 +187,7 @@ function ReelItem({ reel, index, saved, onSave, onShop, onProduct }: ItemProps) 
         <ActionButton label={saved ? 'Saved' : 'Save look'} pressed={saved} onClick={onSave}>
           <BookmarkIcon filled={saved} className="h-[17px] w-[17px]" />
         </ActionButton>
-        <ActionButton label="Shop" onClick={onShop}>
+        <ActionButton label="Shop all" onClick={onShop}>
           <BagIcon className="h-[17px] w-[17px]" />
         </ActionButton>
       </div>
