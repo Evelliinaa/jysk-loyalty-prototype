@@ -1,3 +1,4 @@
+import { CheckIcon } from '../components/CheckIcon'
 import { LevelUpBanner } from '../components/LevelUpBanner'
 import { useEffect, useRef, useState } from 'react'
 import { LEVELS, STAMPS_PER_LEVEL } from '../data/membership'
@@ -88,21 +89,31 @@ export function Membership() {
       {/* Levels */}
       <section aria-labelledby="levels-heading">
         <h2 id="levels-heading" className="font-semibold text-xl text-ink-deep">Levels and benefits</h2>
-        <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
-          {LEVELS.map((l) => (
-            <li key={l.id} className="py-4">
-              <div className="flex items-baseline justify-between">
-                <h3 className="text-base font-semibold text-ink-deep">
-                  {l.name}
-                  {l.id === level.id && <span className="ml-2 rounded-full bg-brand-secondary px-2 py-0.5 text-xs font-semibold text-brand">You are here</span>}
-                </h3>
-                <span className="text-xs text-ink-muted">{formatKr(l.krPerStamp)} per stamp</span>
-              </div>
-              <ul className="mt-2 space-y-1 text-sm text-ink-muted">
-                {l.benefits.map((b) => <li key={b}>{b}</li>)}
-              </ul>
-            </li>
-          ))}
+        {/* One card per level: colour dot + name, price per stamp, then benefits with ticks. Your level is tinted. */}
+        <ul className="mt-4 space-y-3">
+          {LEVELS.map((l) => {
+            const current = l.id === level.id
+            return (
+              <li key={l.id} className={'rounded-card border p-4 ' + (current ? 'border-brand/30 bg-tint' : 'border-hairline bg-white')}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-ink-deep">
+                    <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: l.color }} aria-hidden="true" />
+                    {l.tier}
+                  </h3>
+                  {current && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand">You are here</span>}
+                </div>
+                <p className="mt-1 text-sm text-ink-muted">{l.name} · {formatKr(l.krPerStamp)} per stamp</p>
+                <ul className="mt-3 space-y-2">
+                  {l.benefits.map((b) => (
+                    <li key={b} className="flex items-start gap-2 text-sm text-ink-deep">
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )
+          })}
         </ul>
         <p className="mt-3 text-xs text-ink-muted">Collect {STAMPS_PER_LEVEL} stamps to move up a level. Benefits are applied automatically at checkout.</p>
       </section>
