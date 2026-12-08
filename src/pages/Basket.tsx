@@ -27,7 +27,7 @@ export function Basket() {
             : `You're ${formatKr(krToNextStamp(getLevel(member.levelId), member.krTowardsNextStamp))} from your next stamp.`}
         </p>
         {done.levelUp && (
-          <p className="mt-4 rounded-card bg-brand-secondary px-4 py-3 text-base font-semibold text-brand">You reached Level {done.levelUp}! Your stamp card starts fresh at the new level.</p>
+          <p className="mt-4 rounded-card bg-brand-secondary px-4 py-3 text-base font-semibold text-brand">Welcome to {getLevel(done.levelUp).name}! Your stamp card starts fresh at the new level.</p>
         )}
         <p className="mt-1 text-xs text-ink-muted">Prototype: no payment was taken.</p>
         <div className="mt-8 space-y-2">
@@ -90,7 +90,7 @@ export function Basket() {
           </div>
           <p className="mt-1 text-xs text-ink-muted">
             {stampsFromOrder > 0
-              ? `This order earns you ${stampsFromOrder} ${stampsFromOrder === 1 ? 'stamp' : 'stamps'}${preview.member.levelId !== member.levelId ? ` and moves you up to Level ${preview.member.levelId}` : ''}.`
+              ? `This order earns you ${stampsFromOrder} ${stampsFromOrder === 1 ? 'stamp' : 'stamps'}${preview.member.levelId !== member.levelId ? ` and moves you up to ${getLevel(preview.member.levelId).name}` : ''}.`
               : `Spend ${formatKr(level.krPerStamp - member.krTowardsNextStamp - total)} more for your next stamp.`}
           </p>
           <button

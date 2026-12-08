@@ -1,8 +1,8 @@
+import { LevelBadge } from '../components/LevelBadge'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRightIcon } from '../components/Icons'
 import { ConfirmDialog } from '../components/ConfirmDialog'
-import { getLevel } from '../lib/loyalty'
 import { FREQ_LABELS } from '../data/preferences'
 import { useSession } from '../lib/session'
 
@@ -48,7 +48,7 @@ export function Profile() {
     <div className="relative px-5 pb-8 pt-4">
       <header className="text-right">
         <h1 className="text-3xl font-semibold text-ink-deep">{member.name || 'Your profile'}</h1>
-        <p className="mt-1 text-sm text-ink-muted">{getLevel(member.levelId).name} · {member.memberNumber}</p>
+        <p className="mt-1 text-sm text-ink-muted"><LevelBadge id={member.levelId} className="text-sm text-ink-muted" /> · {member.memberNumber}</p>
       </header>
 
       {groups.map((g) => (
